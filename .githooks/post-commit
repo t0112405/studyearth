@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# 如果还没有配置 origin 远程仓库，仅保留本地提交并提示
+if ! git remote get-url origin >/dev/null 2>&1; then
+  echo "[auto-push] 未检测到 GitHub 远程仓库 (origin)，版本已保存在本地。"
+  exit 0
+fi
+
+branch="$(git symbolic-ref --short HEAD 2>/dev/null || true)"
+if [ -z "$branch" ]; then
+  echo "[auto-push] 当前处于 detached HEAD，跳过自动推送。"
+  exit 0
+fi
+
+echo "[auto-push] 正在自动推送分支 ${branch} 到 GitHub..."
+if git push -u origin "$branch"; then
+  echo "[auto-push] 已自动同步到 GitHub！"
+else
+  echo "[auto-push] 自动推送失败（请检查网络或 GitHub 登录状态），本地版本已保留，稍后运行 git push 即可同步。" >&2
+fi
