@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="桂林喀斯特峰林与漓江风景插画">
+  <defs>
+    <linearGradient id="dawnSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D9A87E"/>
+      <stop offset="42%" stop-color="#F2D7B4"/>
+      <stop offset="100%" stop-color="#F7EFE0"/>
+    </linearGradient>
+    <linearGradient id="jadeRiver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#69A59B"/>
+      <stop offset="55%" stop-color="#35746C"/>
+      <stop offset="100%" stop-color="#1E4D48"/>
+    </linearGradient>
+    <linearGradient id="mistLayer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF9EE" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#FFF9EE" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFF9EE" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 金色晨曦天空 -->
+  <rect width="800" height="600" fill="url(#dawnSky)"/>
+  <circle cx="570" cy="140" r="44" fill="#FFF7E2" opacity="0.88"/>
+
+  <!-- 远景喀斯特峰林（淡墨青） -->
+  <path d="M 0 380 Q 45 210 90 300 Q 130 165 182 290 Q 225 185 275 305 Q 325 150 376 285 Q 430 180 486 300 Q 540 165 602 292 Q 665 190 726 300 Q 765 220 800 295 L 800 410 L 0 410 Z" fill="#8BA89B" opacity="0.58"/>
+
+  <!-- 晨雾带 1 -->
+  <rect x="0" y="255" width="800" height="90" fill="url(#mistLayer)"/>
+
+  <!-- 中景独立拔起喀斯特塔峰（苍翠） -->
+  <path d="M -20 420 Q 55 150 125 365 Q 170 115 232 375 Q 290 215 352 390 L 352 440 L -20 440 Z" fill="#3C6B62"/>
+  <path d="M 435 430 Q 492 178 552 365 Q 618 102 688 360 Q 740 175 820 385 L 820 445 L 435 445 Z" fill="#325F57"/>
+
+  <!-- 晨雾带 2 -->
+  <rect x="0" y="330" width="800" height="80" fill="url(#mistLayer)"/>
+
+  <!-- 翡翠漓江 S 形弯道 -->
+  <path d="M 0 395 L 800 395 L 800 600 L 0 600 Z" fill="url(#jadeRiver)"/>
+  <!-- 江面山峰倒影 -->
+  <path d="M 135 405 Q 192 520 245 405 Z" fill="#234A45" opacity="0.45"/>
+  <path d="M 572 405 Q 635 535 698 405 Z" fill="#1E423D" opacity="0.45"/>
+
+  <!-- 前景江岸竹林与石滩 -->
+  <path d="M 0 480 C 120 462, 230 498, 326 544 L 366 600 L 0 600 Z" fill="#234740"/>
+  <path d="M 800 470 C 675 462, 588 504, 520 554 L 478 600 L 800 600 Z" fill="#1D3D37"/>
+
+  <!-- 竹筏剪影与暖光渔灯 -->
+  <g transform="translate(362, 500)">
+    <path d="M 0 8 L 72 8 L 62 15 L 8 15 Z" fill="#172B27"/>
+    <line x1="22" y1="8" x2="26" y2="-16" stroke="#172B27" stroke-width="2.5"/>
+    <circle cx="26" cy="-18" r="5" fill="#172B27"/>
+    <polygon points="16,-18 36,-18 26,-25" fill="#172B27"/>
+    <circle cx="62" cy="3" r="4" fill="#FFD166"/>
+    <circle cx="62" cy="3" r="12" fill="#FFD166" opacity="0.28"/>
+  </g>
+</svg>

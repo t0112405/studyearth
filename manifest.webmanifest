@@ -1,0 +1,10 @@
+{
+  "name": "StudyEarth · 地球探索者",
+  "short_name": "StudyEarth",
+  "description": "面向通识兴趣与旅行者的交互式地理学习与游戏网页应用",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F6F2E9",
+  "theme_color": "#1B6B68",
+  "lang": "zh-CN"
+}

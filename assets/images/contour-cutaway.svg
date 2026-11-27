@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="3D 立体山体与 2D 投影等高线对照图">
+  <defs>
+    <linearGradient id="bgPaper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF6EC"/>
+      <stop offset="100%" stop-color="#EDE4D0"/>
+    </linearGradient>
+    <linearGradient id="slopeLeft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7EA47F"/>
+      <stop offset="55%" stop-color="#4F7B66"/>
+      <stop offset="100%" stop-color="#355B4E"/>
+    </linearGradient>
+    <linearGradient id="slopeSun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E7C888"/>
+      <stop offset="45%" stop-color="#9CB47B"/>
+      <stop offset="100%" stop-color="#588068"/>
+    </linearGradient>
+    <linearGradient id="cliffFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C28258"/>
+      <stop offset="100%" stop-color="#7A4B33"/>
+    </linearGradient>
+    <linearGradient id="riverBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#48BFE3"/>
+      <stop offset="100%" stop-color="#1A6E94"/>
+    </linearGradient>
+    <linearGradient id="basePlate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#EAE0C8"/>
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#1C2C38" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="960" height="540" fill="url(#bgPaper)"/>
+
+  <!-- 底部 2D 等高线投影平板 -->
+  <g transform="translate(0, 12)">
+    <polygon points="120,400 480,312 840,400 480,498" fill="url(#basePlate)" stroke="#B7A47C" stroke-width="2" filter="url(#softShadow)"/>
+    <polygon points="120,400 480,498 480,508 120,410" fill="#D5C6A5"/>
+    <polygon points="840,400 480,498 480,508 840,410" fill="#BFA980"/>
+
+    <!-- 投影等高线：外围 100m / 200m / 300m -->
+    <ellipse cx="475" cy="406" rx="260" ry="62" fill="none" stroke="#C59B43" stroke-width="1.8" opacity="0.6"/>
+    <path d="M 260 404 C 280 364, 370 352, 435 374 C 470 386, 495 384, 535 370 C 600 350, 675 370, 682 406 C 686 436, 610 454, 535 446 C 495 440, 470 426, 435 444 C 365 462, 250 438, 260 404 Z" fill="none" stroke="#B8872E" stroke-width="2" opacity="0.8"/>
+
+    <!-- 左主峰闭合圈（外低内高） -->
+    <ellipse cx="360" cy="404" rx="74" ry="24" fill="none" stroke="#C85A32" stroke-width="2"/>
+    <ellipse cx="360" cy="404" rx="44" ry="14" fill="none" stroke="#C85A32" stroke-width="2.2"/>
+    <ellipse cx="360" cy="404" rx="18" ry="6" fill="#C85A32" fill-opacity="0.22" stroke="#C85A32" stroke-width="2.2"/>
+
+    <!-- 右副峰 + 火山口湖闭合圈（外高内低） -->
+    <ellipse cx="605" cy="402" rx="68" ry="22" fill="none" stroke="#1B6B68" stroke-width="2"/>
+    <ellipse cx="605" cy="402" rx="40" ry="13" fill="none" stroke="#1B6B68" stroke-width="2" stroke-dasharray="4 3"/>
+    <ellipse cx="605" cy="402" rx="20" ry="7" fill="#2A93B8" opacity="0.85"/>
+
+    <!-- 投影山谷河流线 -->
+    <path d="M 480 398 C 472 414, 466 438, 456 476" fill="none" stroke="#1E88B5" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- 投影陡崖重合红线 -->
+    <path d="M 672 396 C 678 408, 670 420, 650 428" fill="none" stroke="#D64545" stroke-width="3.5"/>
+  </g>
+
+  <!-- 垂直虚线投影引导线（连接 3D 地形与 2D 等高线） -->
+  <g stroke="#8A795D" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.72">
+    <line x1="360" y1="88" x2="360" y2="416"/>
+    <line x1="480" y1="212" x2="480" y2="408"/>
+    <line x1="605" y1="158" x2="605" y2="414"/>
+    <line x1="674" y1="242" x2="674" y2="408"/>
+    <line x1="258" y1="256" x2="258" y2="414"/>
+  </g>
+
+  <!-- 悬浮 3D 立体山体切片模块 -->
+  <g filter="url(#softShadow)">
+    <!-- 地质断面底座 -->
+    <polygon points="140,256 480,348 480,374 140,282" fill="#8C6D53"/>
+    <polygon points="820,256 480,348 480,374 820,282" fill="#684E3B"/>
+    <polygon points="140,256 480,174 820,256 480,348" fill="#5D876E"/>
+
+    <!-- 左侧主峰（540m）与山脊 -->
+    <path d="M 185 268 L 282 178 L 360 88 L 430 185 L 480 212 L 420 296 L 265 292 Z" fill="url(#slopeSun)"/>
+    <path d="M 360 88 L 430 185 L 456 266 L 355 298 L 315 215 Z" fill="url(#slopeLeft)" opacity="0.88"/>
+    <!-- 主峰积雪高光 -->
+    <polygon points="360,88 338,122 356,116 372,126 382,118" fill="#FFFDF9" opacity="0.92"/>
+    <!-- 山体上的 3D 等高切片线条 -->
+    <path d="M 274 205 Q 355 232 426 198" fill="none" stroke="#F7E4B2" stroke-width="1.8" opacity="0.78"/>
+    <path d="M 306 162 Q 358 182 406 158" fill="none" stroke="#F7E4B2" stroke-width="1.8" opacity="0.84"/>
+    <path d="M 334 124 Q 360 136 384 122" fill="none" stroke="#F7E4B2" stroke-width="1.8" opacity="0.9"/>
+
+    <!-- 鞍部与右侧火山口副峰 -->
+    <path d="M 480 212 C 516 198, 558 134, 605 130 C 654 128, 696 184, 745 256 L 672 288 L 534 294 L 468 258 Z" fill="url(#slopeSun)"/>
+    <!-- 火山口凹陷湖泊 -->
+    <ellipse cx="605" cy="154" rx="44" ry="15" fill="#466859" stroke="#D9C79E" stroke-width="2"/>
+    <ellipse cx="605" cy="158" rx="30" ry="10" fill="url(#riverBlue)"/>
+
+    <!-- 右侧陡崖与瀑布 -->
+    <path d="M 664 176 L 696 208 L 692 276 L 656 286 L 654 208 Z" fill="url(#cliffFace)"/>
+    <path d="M 632 164 C 650 174, 668 184, 674 198 L 676 266" fill="none" stroke="#7AE0FF" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="676" cy="272" rx="14" ry="5" fill="#E8FAFF" opacity="0.85"/>
+
+    <!-- 中央山谷与弯曲溪流 -->
+    <path d="M 480 212 C 474 244, 466 284, 456 342" fill="none" stroke="url(#riverBlue)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 480 212 C 474 244, 466 284, 456 342" fill="none" stroke="#B8F0FF" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+  </g>
+
+  <!-- 清晰中文字标注气泡 -->
+  <g font-family="-apple-system, BlinkMacSystemFont, PingFang SC, sans-serif" font-size="14" font-weight="700">
+    <g transform="translate(360, 56)">
+      <rect x="-58" y="-16" width="116" height="26" rx="13" fill="#C85A32"/>
+      <text y="2" text-anchor="middle" fill="#FFFFFF">▲ 主峰 (外低内高)</text>
+    </g>
+    <g transform="translate(612, 98)">
+      <rect x="-66" y="-16" width="132" height="26" rx="13" fill="#1B6B68"/>
+      <text y="2" text-anchor="middle" fill="#FFFFFF">火山口湖 (外高内低)</text>
+    </g>
+    <g transform="translate(480, 170)">
+      <rect x="-36" y="-15" width="72" height="24" rx="12" fill="#7C5CBF"/>
+      <text y="2" text-anchor="middle" fill="#FFFFFF">鞍部垭口</text>
+    </g>
+    <g transform="translate(778, 206)">
+      <rect x="-54" y="-15" width="108" height="24" rx="12" fill="#D64545"/>
+      <text y="2" text-anchor="middle" fill="#FFFFFF">陡崖 → 瀑布</text>
+    </g>
+    <g transform="translate(182, 224)">
+      <rect x="-56" y="-15" width="112" height="24" rx="12" fill="#B5882B"/>
+      <text y="2" text-anchor="middle" fill="#FFFFFF">山脊 (凸低为脊)</text>
+    </g>
+    <g transform="translate(480, 518)">
+      <text text-anchor="middle" fill="#526270" font-size="13">▲ 垂直投影：每一层 3D 山体切片对应底部平面的一圈等高线</text>
+    </g>
+  </g>
+</svg>
