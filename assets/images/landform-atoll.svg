@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="马尔代夫珊瑚环礁航拍插画">
+  <defs>
+    <radialGradient id="deepOcean" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#0C567A"/>
+      <stop offset="55%" stop-color="#083B59"/>
+      <stop offset="100%" stop-color="#05243A"/>
+    </radialGradient>
+    <radialGradient id="lagoon" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#48E5D7"/>
+      <stop offset="65%" stop-color="#22B8C2"/>
+      <stop offset="100%" stop-color="#137E99"/>
+    </radialGradient>
+    <radialGradient id="sandRing" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF7DC"/>
+      <stop offset="100%" stop-color="#EBD49E"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 印度洋深蓝深海背景 -->
+  <rect width="800" height="600" fill="url(#deepOcean)"/>
+
+  <!-- 细腻海浪波纹 -->
+  <g stroke="#4BC8DC" stroke-opacity="0.16" fill="none" stroke-width="2">
+    <ellipse cx="400" cy="300" rx="345" ry="228"/>
+    <ellipse cx="400" cy="300" rx="310" ry="200"/>
+    <ellipse cx="400" cy="300" rx="280" ry="178"/>
+  </g>
+
+  <!-- 浅海珊瑚礁盘（蒂芙尼蓝光晕） -->
+  <path d="M 155 295 C 155 182, 265 112, 412 118 C 562 124, 658 205, 646 315 C 634 422, 526 492, 386 486 C 242 480, 155 402, 155 295 Z" fill="#1FA7BC" opacity="0.52"/>
+  <path d="M 185 298 C 188 202, 282 140, 410 144 C 538 148, 622 216, 614 312 C 606 402, 512 462, 388 456 C 266 450, 182 392, 185 298 Z" fill="url(#lagoon)"/>
+
+  <!-- 环礁白沙滩主弧与椰林绿岛 -->
+  <path d="M 218 275 C 235 196, 322 158, 434 166 C 532 174, 588 228, 582 296 C 578 338, 558 354, 540 330 C 546 274, 504 214, 422 206 C 338 198, 268 232, 252 294 C 242 322, 210 314, 218 275 Z" fill="url(#sandRing)"/>
+  <path d="M 244 268 C 260 206, 336 172, 432 180 C 514 186, 562 232, 558 286 C 542 246, 492 204, 422 198 C 344 192, 278 224, 244 268 Z" fill="#2E7D55"/>
+
+  <!-- 南侧小沙洲与珊瑚礁口 -->
+  <path d="M 278 408 C 336 438, 444 438, 502 402 C 518 392, 502 372, 476 382 C 428 402, 344 402, 298 380 C 276 370, 260 396, 278 408 Z" fill="url(#sandRing)"/>
+  <path d="M 304 398 C 352 418, 426 418, 472 396 C 430 408, 356 408, 304 398 Z" fill="#378B5E"/>
+
+  <!-- 中心潟湖深蓝洞（蓝洞） -->
+  <ellipse cx="404" cy="306" rx="92" ry="56" fill="#136F96" opacity="0.65"/>
+  <ellipse cx="404" cy="306" rx="52" ry="30" fill="#0B4C73" opacity="0.72"/>
+
+  <!-- 水上屋木栈道剪影 -->
+  <g stroke="#FFFDF5" stroke-width="2.5" opacity="0.9">
+    <path d="M 526 248 Q 500 264 474 274" fill="none"/>
+    <circle cx="474" cy="274" r="4" fill="#FFFDF5"/>
+    <circle cx="490" cy="268" r="4" fill="#FFFDF5"/>
+    <circle cx="506" cy="260" r="4" fill="#FFFDF5"/>
+  </g>
+</svg>

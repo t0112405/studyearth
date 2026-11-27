@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="科罗拉多大峡谷 V 形流水侵蚀地貌插画">
+  <defs>
+    <linearGradient id="canyonSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D97236"/>
+      <stop offset="48%" stop-color="#F2B46D"/>
+      <stop offset="100%" stop-color="#FCE4B3"/>
+    </linearGradient>
+    <linearGradient id="mesaLeft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C95932"/>
+      <stop offset="50%" stop-color="#9A3B25"/>
+      <stop offset="100%" stop-color="#5E2219"/>
+    </linearGradient>
+    <linearGradient id="mesaRight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E68A47"/>
+      <stop offset="55%" stop-color="#B84F2A"/>
+      <stop offset="100%" stop-color="#702B1D"/>
+    </linearGradient>
+    <linearGradient id="canyonRiver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6AC4D8"/>
+      <stop offset="100%" stop-color="#1E6C84"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#canyonSky)"/>
+  <circle cx="400" cy="145" r="48" fill="#FFF7D6" opacity="0.82"/>
+
+  <!-- 远方高原平台与水平岩层 -->
+  <path d="M 0 220 L 220 220 L 270 250 L 530 250 L 580 220 L 800 220 L 800 320 L 0 320 Z" fill="#D57A4B" opacity="0.7"/>
+  <line x1="0" y1="242" x2="800" y2="242" stroke="#F6C892" stroke-width="3" opacity="0.5"/>
+  <line x1="0" y1="268" x2="800" y2="268" stroke="#A64428" stroke-width="4" opacity="0.45"/>
+
+  <!-- 左侧层状阶梯绝壁（深切 V 形谷） -->
+  <path d="M 0 185 L 170 185 L 210 245 L 275 260 L 315 355 L 362 435 L 385 520 L 350 600 L 0 600 Z" fill="url(#mesaLeft)"/>
+  <!-- 沉积岩水平条纹 -->
+  <path d="M 0 230 L 198 230 M 0 278 L 282 278 M 0 335 L 306 335 M 0 400 L 342 400 M 0 475 L 372 475" stroke="#F3B87B" stroke-width="5" opacity="0.35"/>
+
+  <!-- 右侧阳光峭壁 -->
+  <path d="M 800 175 L 620 175 L 575 245 L 515 268 L 478 362 L 436 445 L 415 525 L 452 600 L 800 600 Z" fill="url(#mesaRight)"/>
+  <path d="M 605 225 L 800 225 M 510 284 L 800 284 M 482 348 L 800 348 M 445 422 L 800 422 M 422 496 L 800 496" stroke="#FFE0AD" stroke-width="5" opacity="0.32"/>
+
+  <!-- 峡谷底部蜿蜒的科罗拉多河（深切 V 字谷底） -->
+  <path d="M 392 310 C 420 350, 365 395, 398 448 C 430 496, 378 548, 405 600 L 444 600 C 425 552, 466 498, 428 446 C 396 398, 444 352, 410 310 Z" fill="url(#canyonRiver)"/>
+  <path d="M 404 340 C 414 375, 385 415, 412 465 C 432 505, 404 548, 422 592" fill="none" stroke="#D5F6FF" stroke-width="2.5" opacity="0.7"/>
+</svg>

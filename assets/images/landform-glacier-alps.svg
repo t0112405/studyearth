@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="瑞士阿尔卑斯角峰与冰川谷插画">
+  <defs>
+    <linearGradient id="alpineSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#225782"/>
+      <stop offset="55%" stop-color="#6EA8CE"/>
+      <stop offset="100%" stop-color="#E2EFF6"/>
+    </linearGradient>
+    <linearGradient id="glacierIce" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#CBEBFA"/>
+      <stop offset="100%" stop-color="#76B9D8"/>
+    </linearGradient>
+    <linearGradient id="meadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#63965B"/>
+      <stop offset="100%" stop-color="#2C523B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#alpineSky)"/>
+
+  <!-- 标志性金字塔角峰（马特洪峰风格冰川角峰 + 刃脊） -->
+  <polygon points="415,72 565,365 245,365" fill="#465A69"/>
+  <!-- 向阳雪坡 -->
+  <polygon points="415,72 565,365 430,365 408,210" fill="#F3F8FC"/>
+  <!-- 阴影岩面 -->
+  <polygon points="415,72 408,210 430,365 245,365" fill="#324655"/>
+  <path d="M 355 215 L 408 210 L 392 265 L 330 285 Z" fill="#D5E7F2" opacity="0.65"/>
+
+  <!-- 两侧伴生雪岭 -->
+  <polygon points="0,255 155,172 310,365 0,365" fill="#5D7484"/>
+  <polygon points="155,172 310,365 182,365" fill="#E8F3FA" opacity="0.88"/>
+  <polygon points="495,365 650,165 800,248 800,365" fill="#4F6677"/>
+  <polygon points="650,165 800,248 800,365 668,365" fill="#EDF5FA" opacity="0.9"/>
+
+  <!-- 冰川冰舌向下汇入 U 形谷 -->
+  <path d="M 360 335 C 395 322, 442 324, 476 342 C 510 385, 535 435, 560 475 L 255 475 C 285 426, 325 375, 360 335 Z" fill="url(#glacierIce)"/>
+  <!-- 冰川冰裂缝纹理 -->
+  <path d="M 356 376 Q 410 364 466 382 M 325 415 Q 408 400 495 420 M 298 450 Q 408 438 525 456" fill="none" stroke="#4D8FB2" stroke-width="2.5" opacity="0.48"/>
+
+  <!-- 前景高山草甸与冰碛湖 -->
+  <path d="M 0 435 C 165 418, 265 462, 395 475 C 535 488, 665 430, 800 442 L 800 600 L 0 600 Z" fill="url(#meadow)"/>
+  <ellipse cx="425" cy="528" rx="185" ry="38" fill="#2A9AB5"/>
+  <ellipse cx="425" cy="524" rx="145" ry="22" fill="#63CDE0" opacity="0.45"/>
+
+  <!-- 瑞士红色雪山小火车 -->
+  <g transform="translate(112, 488)">
+    <rect x="0" y="0" width="94" height="20" rx="4" fill="#C9332B"/>
+    <rect x="10" y="5" width="16" height="8" rx="1" fill="#FFF7D6"/>
+    <rect x="32" y="5" width="16" height="8" rx="1" fill="#FFF7D6"/>
+    <rect x="54" y="5" width="16" height="8" rx="1" fill="#FFF7D6"/>
+    <rect x="76" y="5" width="12" height="8" rx="1" fill="#FFF7D6"/>
+  </g>
+</svg>

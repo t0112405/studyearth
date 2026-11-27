@@ -1,4 +1,4 @@
-// StudyEarth · 地球探索者 — 核心交互、课程实验、测验与 3 款地理游戏引擎
+// StudyEarth · 地球探索者 — 升级版核心交互、双互动课堂、14 题测验与 4 款多关卡地理游戏引擎
 
 (() => {
   const DATA = window.STUDYEARTH_DATA;
@@ -11,12 +11,14 @@
     wrongIds: [],
     spotterBest: 0,
     landformBest: 0,
-    pinBest: null
+    pinBest: null,
+    commanderBest: 0
   };
 
   let state = loadState();
   let activeTrails = { trailA: false, trailB: false };
   let selectedFeatureId = "peak";
+  let selectedFlightId = DATA.flightRoutes[0].id;
 
   function loadState() {
     try {
@@ -34,7 +36,7 @@
     } catch (_) {}
     renderHeaderAndHeroStats();
     renderRoadmap();
-    updateLesson1MarkBtn();
+    updateLessonMarkBtns();
   }
 
   function addXp(amount) {
@@ -48,6 +50,15 @@
       if (xp >= r.minXp) current = r;
     }
     return current;
+  }
+
+  function shuffle(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
   }
 
   function renderHeaderAndHeroStats() {
@@ -65,7 +76,7 @@
     document.getElementById("wrongCount").textContent = String(state.wrongIds.length);
   }
 
-  /* ==================== 顶部导航与标签页切换 ==================== */
+  /* ==================== 顶部导航与课堂/游戏切换 ==================== */
   function switchTab(tabName) {
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.tab === tabName);
@@ -74,6 +85,25 @@
       const match = panel.dataset.panel === tabName;
       panel.hidden = !match;
       panel.classList.toggle("is-active", match);
+    });
+  }
+
+  function switchLesson(lessonId) {
+    document.querySelectorAll("[data-lesson]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.lesson === lessonId);
+    });
+    document.getElementById("lesson-1-1").hidden = lessonId !== "1.1";
+    document.getElementById("lesson-1-2").hidden = lessonId !== "1.2";
+  }
+
+  function switchGame(gameId) {
+    document.querySelectorAll("[data-game]").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.game === gameId);
+    });
+    document.querySelectorAll(".game-pane").forEach((pane) => {
+      const match = pane.id === `game-${gameId}`;
+      pane.hidden = !match;
+      pane.classList.toggle("is-active", match);
     });
   }
 
@@ -87,6 +117,14 @@
       const panel = document.querySelector(`[data-panel="${btn.dataset.jumpTab}"]`);
       if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
     });
+  });
+
+  document.querySelectorAll("[data-lesson]").forEach((btn) => {
+    btn.addEventListener("click", () => switchLesson(btn.dataset.lesson));
+  });
+
+  document.querySelectorAll("[data-game]").forEach((btn) => {
+    btn.addEventListener("click", () => switchGame(btn.dataset.game));
   });
 
   /* ==================== 原生设置对话框 & 3 态主题控制 ==================== */
@@ -143,7 +181,6 @@
     settingsDialog.returnValue = "";
   });
 
-  // Safari 等未支持 closedby="any" 浏览器的规范回退（Modern Web Guidance）
   if (!("closedBy" in HTMLDialogElement.prototype)) {
     const outside = (e, dialog) => {
       const r = dialog.getBoundingClientRect();
@@ -161,14 +198,15 @@
   document.getElementById("resetProgressBtn").addEventListener("click", () => {
     state = { ...defaultState };
     saveState();
-    initQuiz();
-    initSpotterGame();
+    initQuiz("all");
+    initSpotterGame("level1");
     initLandformGame();
-    initPinpointGame();
+    initPinpointGame("global");
+    initCommanderGame();
     settingsDialog.close();
   });
 
-  /* ==================== TAB 1: 1.1 等高线实验室 ==================== */
+  /* ==================== 课堂 1.1: 等高线实验室 ==================== */
   function renderProfileSvg(seriesList, highlightIndex = null) {
     const svg = document.getElementById("profileSvg");
     const W = 360;
@@ -324,7 +362,6 @@
     renderTrailComparison();
   });
 
-  // 比例尺滑块
   const scaleSlider = document.getElementById("scaleSlider");
   function renderScalePreset() {
     const p = DATA.scalePresets[Number(scaleSlider.value)] || DATA.scalePresets[0];
@@ -336,13 +373,18 @@
   }
   scaleSlider.addEventListener("input", renderScalePreset);
 
-  // 标记 1.1 完成按钮
   const markLesson1Btn = document.getElementById("markLesson1Btn");
-  function updateLesson1MarkBtn() {
-    const done = state.completedLessons.includes("1.1");
-    markLesson1Btn.textContent = done ? "✅ 已掌握 1.1（点击可取消）" : "☑️ 标记本节已掌握 (+40 XP)";
+  const markLesson2Btn = document.getElementById("markLesson2Btn");
+
+  function updateLessonMarkBtns() {
+    const d1 = state.completedLessons.includes("1.1");
+    markLesson1Btn.textContent = d1 ? "✅ 已掌握 1.1（点击可取消）" : "☑️ 标记 1.1 已掌握 (+40 XP)";
+    const d2 = state.completedLessons.includes("1.2");
+    markLesson2Btn.textContent = d2 ? "✅ 已掌握 1.2（点击可取消）" : "☑️ 标记 1.2 已掌握 (+40 XP)";
   }
+
   markLesson1Btn.addEventListener("click", () => toggleLessonDone("1.1", 40));
+  markLesson2Btn.addEventListener("click", () => toggleLessonDone("1.2", 40));
 
   function toggleLessonDone(id, xp) {
     const idx = state.completedLessons.indexOf(id);
@@ -356,67 +398,243 @@
     saveState();
   }
 
-  /* ==================== TAB 2: 地理游乐场（3 款小游戏） ==================== */
-  document.querySelectorAll("[data-game]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = btn.dataset.game;
-      document.querySelectorAll("[data-game]").forEach((b) => b.classList.toggle("is-active", b === btn));
-      document.querySelectorAll(".game-pane").forEach((pane) => {
-        const match = pane.id === `game-${target}`;
-        pane.hidden = !match;
-        pane.classList.toggle("is-active", match);
-      });
-    });
-  });
+  /* ==================== 课堂 1.2: 大圆航线与时区实验室 ==================== */
+  function lonLatToSvg(lon, lat) {
+    return [((lon + 180) / 360) * 1000, ((90 - lat) / 180) * 500];
+  }
 
-  // --- 游戏 1：地形雷达大挑战 ---
+  // 真实球面 SLERP 计算大圆航线点（自动处理跨越 ±180° 日期变更线分段）
+  function computeGreatCirclePaths(from, to, steps = 48) {
+    const toRad = (d) => (d * Math.PI) / 180;
+    const toDeg = (r) => (r * 180) / Math.PI;
+    const toVec = (lat, lon) => {
+      const la = toRad(lat);
+      const lo = toRad(lon);
+      return [Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)];
+    };
+    const v1 = toVec(from.lat, from.lon);
+    const v2 = toVec(to.lat, to.lon);
+    const dot = Math.max(-1, Math.min(1, v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2]));
+    const omega = Math.acos(dot);
+    const sinO = Math.sin(omega) || 1;
+
+    const segments = [[]];
+    let prevLon = null;
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const w1 = Math.sin((1 - t) * omega) / sinO;
+      const w2 = Math.sin(t * omega) / sinO;
+      const x = w1 * v1[0] + w2 * v2[0];
+      const y = w1 * v1[1] + w2 * v2[1];
+      const z = w1 * v1[2] + w2 * v2[2];
+      const lat = toDeg(Math.atan2(z, Math.sqrt(x * x + y * y)));
+      const lon = toDeg(Math.atan2(y, x));
+      if (prevLon !== null && Math.abs(lon - prevLon) > 180) {
+        segments.push([]);
+      }
+      segments[segments.length - 1].push(lonLatToSvg(lon, lat));
+      prevLon = lon;
+    }
+    return segments
+      .filter((seg) => seg.length > 1)
+      .map((seg) => seg.map(([x, y], idx) => `${idx === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`).join(" "));
+  }
+
+  function initFlightLab() {
+    // 复用世界地图底图，避免重复维护轮廓
+    const baseSvg = document.getElementById("worldMapSvg");
+    const flightSvg = document.getElementById("flightLabSvg");
+    flightSvg.innerHTML = baseSvg.innerHTML.replace('id="pinOverlay"', 'id="flightOverlay"');
+
+    const pillWrap = document.getElementById("flightRouteBtns");
+    pillWrap.innerHTML = "";
+    DATA.flightRoutes.forEach((route) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip-btn";
+      btn.dataset.flightId = route.id;
+      btn.textContent = `✈️ ${route.name.split("（")[0]}`;
+      btn.addEventListener("click", () => selectFlightRoute(route.id));
+      pillWrap.appendChild(btn);
+    });
+
+    document.getElementById("depHourSlider").addEventListener("input", updateFlightClocks);
+    selectFlightRoute(selectedFlightId);
+  }
+
+  function selectFlightRoute(id) {
+    selectedFlightId = id;
+    const r = DATA.flightRoutes.find((item) => item.id === id) || DATA.flightRoutes[0];
+    document.querySelectorAll("[data-flight-id]").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.flightId === r.id);
+    });
+
+    const savedKm = r.flatLineKm - r.greatCircleKm;
+    document.getElementById("flightMapTitle").textContent = r.name;
+    document.getElementById("flightSavingBadge").textContent = `大圆弧线省下约 ${savedKm.toLocaleString()} km`;
+    document.getElementById("flightDistanceStat").textContent = `${r.greatCircleKm.toLocaleString()} km`;
+    document.getElementById("flightInsight").textContent = r.insight;
+    document.getElementById("flightTip").textContent = r.travelTip;
+    document.getElementById("flightJetNote").textContent = r.jetStreamNote;
+
+    // 耗时柱条
+    const maxH = 16;
+    document.getElementById("jetOutBar").style.width = `${Math.min(100, (r.outboundHours / maxH) * 100)}%`;
+    document.getElementById("jetRetBar").style.width = `${Math.min(100, (r.returnHours / maxH) * 100)}%`;
+    document.getElementById("jetOutVal").textContent = `${r.outboundHours}h`;
+    document.getElementById("jetRetVal").textContent = `${r.returnHours}h`;
+
+    // 绘制大圆弧线与平面直线
+    const [fx, fy] = lonLatToSvg(r.from.lon, r.from.lat);
+    const [tx, ty] = lonLatToSvg(r.to.lon, r.to.lat);
+    const arcPaths = computeGreatCirclePaths(r.from, r.to)
+      .map((d) => `<path d="${d}" fill="none" stroke="#C85A32" stroke-width="3.6" stroke-linecap="round"/>`)
+      .join("");
+
+    document.getElementById("flightOverlay").innerHTML = `
+      <line x1="${fx.toFixed(1)}" y1="${fy.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}"
+            stroke="#526270" stroke-width="2" stroke-dasharray="6 6" opacity="0.72"/>
+      ${arcPaths}
+      <circle cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" r="7" fill="#1B6B68" stroke="#FFFFFF" stroke-width="2.2"/>
+      <text x="${Math.min(890, fx + 10).toFixed(1)}" y="${Math.max(20, fy - 8).toFixed(1)}"
+            font-size="12" font-weight="800" fill="#18242E" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">${r.from.name}</text>
+      <circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="7" fill="#C85A32" stroke="#FFFFFF" stroke-width="2.2"/>
+      <text x="${Math.min(890, tx + 10).toFixed(1)}" y="${Math.max(20, ty - 8).toFixed(1)}"
+            font-size="12" font-weight="800" fill="#18242E" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">${r.to.name}</text>
+    `;
+
+    updateFlightClocks();
+  }
+
+  function updateFlightClocks() {
+    const r = DATA.flightRoutes.find((item) => item.id === selectedFlightId) || DATA.flightRoutes[0];
+    const depHour = Number(document.getElementById("depHourSlider").value);
+    const pad = (n) => String(n).padStart(2, "0");
+
+    const fmtUtc = (u) => `UTC${u >= 0 ? `+${u}` : u}`;
+    document.getElementById("tzFromCity").textContent = `${r.from.name.split(" ")[0]} (${fmtUtc(r.from.utc)})`;
+    document.getElementById("tzToCity").textContent = `${r.to.name.split(" ")[0]} (${fmtUtc(r.to.utc)})`;
+    document.getElementById("tzFromTime").textContent = `${pad(depHour)}:00`;
+    document.getElementById("tzDurationBadge").textContent = `${r.outboundHours}h`;
+
+    const totalMins = Math.round((depHour + r.outboundHours + (r.to.utc - r.from.utc)) * 60);
+    const dayShift = Math.floor(totalMins / 1440);
+    const remMins = ((totalMins % 1440) + 1440) % 1440;
+    const arrH = Math.floor(remMins / 60);
+    const arrM = remMins % 60;
+
+    const shiftText = dayShift === 0 ? "当地时间 · 同一天落地！" : dayShift > 0 ? `当地时间 · 次日 (+${dayShift}天)` : `当地时间 · 前一天 (${dayShift}天)`;
+    document.getElementById("tzToTime").textContent = `${pad(arrH)}:${pad(arrM)}`;
+    document.getElementById("tzDayShift").textContent = shiftText;
+  }
+
+  /* ==================== 游戏 1：地形雷达大挑战（双关卡地图！） ==================== */
+  let currentSpotterLevel = "level1";
   let spotterDeck = [];
   let spotterIdx = 0;
   let spotterScore = 0;
   let spotterCombo = 0;
   let spotterLocked = false;
 
-  function shuffle(arr) {
-    const copy = [...arr];
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
-  }
+  const LEVEL2_ISLAND_SVG = `
+    <defs>
+      <radialGradient id="s2Ocean" cx="50%" cy="50%" r="70%">
+        <stop offset="0%" stop-color="#CBE7F2"/><stop offset="100%" stop-color="#9ACCE0"/>
+      </radialGradient>
+      <radialGradient id="s2Lake" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#1E8BB8"/><stop offset="100%" stop-color="#125575"/>
+      </radialGradient>
+    </defs>
+    <rect width="640" height="430" rx="16" fill="url(#s2Ocean)"/>
+    <text x="24" y="34" font-size="12" font-weight="700" fill="#184C66">🌊 火山海岛半岛地形图 (等高距 100m)</text>
+    <!-- 海岸线 0m (陆地底色) -->
+    <path d="M 78 240 C 78 138, 162 72, 290 66 C 430 60, 560 112, 574 222 C 584 304, 520 368, 412 362 C 332 358, 286 382, 198 370 C 118 358, 78 308, 78 240 Z"
+          class="map-paper" stroke="#4D8CA8" stroke-width="2.5"/>
+    <!-- 100m：西北海湾极其稀疏，南岸急剧贴海重合 -->
+    <path d="M 118 245 C 122 152, 182 104, 295 98 C 415 92, 522 135, 535 225 C 544 295, 495 348, 405 352 C 335 355, 292 346, 232 332 C 174 318, 115 292, 118 245 Z"
+          class="contour-line contour-100"/>
+    <text x="142" y="138" class="contour-val">100m</text>
+    <!-- 200m：左上突出成山脊，下中凹入成溪谷，南岸贴近 100m -->
+    <path d="M 148 210 C 172 158, 215 128, 300 124 C 402 120, 498 156, 512 228 C 522 288, 478 338, 400 344 C 350 348, 315 290, 292 276 C 272 292, 238 320, 194 302 C 154 286, 134 242, 148 210 Z"
+          class="contour-line contour-200"/>
+    <!-- 300m & 400m（南岸海蚀悬崖多线重叠！） -->
+    <path d="M 206 218 C 212 162, 260 144, 330 144 C 412 144, 480 175, 494 232 C 504 286, 466 332, 398 338 C 354 342, 326 270, 296 254 C 266 266, 200 264, 206 218 Z"
+          class="contour-line contour-300"/>
+    <!-- 中央火山口湖（外高 400m，内低 310m） -->
+    <ellipse cx="290" cy="206" rx="52" ry="42" class="contour-line contour-400"/>
+    <ellipse cx="290" cy="206" rx="34" ry="26" class="contour-line contour-basin-rim" stroke-dasharray="4 3"/>
+    <ellipse cx="290" cy="206" rx="22" ry="16" fill="url(#s2Lake)"/>
+    <text x="290" y="210" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">310m</text>
+    <!-- 东侧火山主峰 680m（外低内高） -->
+    <ellipse cx="436" cy="222" rx="46" ry="38" class="contour-line contour-400"/>
+    <ellipse cx="436" cy="222" rx="26" ry="20" class="contour-line contour-500"/>
+    <polygon points="436,214 442,226 430,226" fill="#C85A32"/>
+    <text x="436" y="239" text-anchor="middle" class="contour-peak-label">680m</text>
+    <!-- 南岸海蚀悬崖红线 -->
+    <path d="M 384 344 C 425 344, 468 334, 496 312" fill="none" stroke="#D64545" stroke-width="4.2" stroke-linecap="round"/>
+    <!-- 入海山谷溪流 -->
+    <path d="M 292 222 C 294 260, 298 308, 304 374" fill="none" stroke="#1E88B5" stroke-width="4" stroke-linecap="round"/>
+    <!-- 西北熔岩山脊虚线 -->
+    <path d="M 244 198 C 204 188, 168 186, 134 196" fill="none" stroke="#C59B43" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <!-- 6 个隐藏雷达点 -->
+    <g class="hotspot" data-feature="crater" tabindex="0" role="button"><circle cx="290" cy="186" r="19" class="hotspot-pulse"/><circle cx="290" cy="186" r="12" class="hotspot-dot" style="--dot:#C85A32"/><text x="290" y="190" text-anchor="middle" class="hotspot-num">A</text></g>
+    <g class="hotspot" data-feature="island_peak" tabindex="0" role="button"><circle cx="436" cy="202" r="19" class="hotspot-pulse"/><circle cx="436" cy="202" r="12" class="hotspot-dot" style="--dot:#C85A32"/><text x="436" y="206" text-anchor="middle" class="hotspot-num">B</text></g>
+    <g class="hotspot" data-feature="sea_cliff" tabindex="0" role="button"><circle cx="445" cy="336" r="19" class="hotspot-pulse"/><circle cx="445" cy="336" r="12" class="hotspot-dot" style="--dot:#C85A32"/><text x="445" y="340" text-anchor="middle" class="hotspot-num">C</text></g>
+    <g class="hotspot" data-feature="gentle_bay" tabindex="0" role="button"><circle cx="116" cy="306" r="19" class="hotspot-pulse"/><circle cx="116" cy="306" r="12" class="hotspot-dot" style="--dot:#C85A32"/><text x="116" y="310" text-anchor="middle" class="hotspot-num">D</text></g>
+    <g class="hotspot" data-feature="lava_ridge" tabindex="0" role="button"><circle cx="152" cy="196" r="19" class="hotspot-pulse"/><circle cx="152" cy="196" r="12" class="hotspot-dot" style="--dot:#C85A32"/><text x="152" y="200" text-anchor="middle" class="hotspot-num">E</text></g>
+    <g class="hotspot" data-feature="creek_valley" tabindex="0" role="button"><circle cx="298" cy="296" r="19" class="hotspot-pulse"/><circle cx="298" cy="296" r="12" class="hotspot-dot" style="--dot:#C85A32"/><text x="298" y="300" text-anchor="middle" class="hotspot-num">F</text></g>
+  `;
 
-  function buildSpotterMap() {
-    const srcSvg = document.getElementById("contourLabSvg");
+  function buildSpotterMap(levelId) {
     const dstSvg = document.getElementById("spotterSvg");
-    // 重命名 defs ID，避免与隐藏中的课堂 SVG 发生 url(#id) 冲突导致湖泊/河流渐变丢失
-    dstSvg.innerHTML = srcSvg.innerHTML
-      .replaceAll('id="waterGrad"', 'id="spotterWaterGrad"')
-      .replaceAll('url(#waterGrad)', 'url(#spotterWaterGrad)')
-      .replaceAll('id="lakeGrad"', 'id="spotterLakeGrad"')
-      .replaceAll('url(#lakeGrad)', 'url(#spotterLakeGrad)')
-      .replaceAll('id="gridPattern"', 'id="spotterGridPattern"')
-      .replaceAll('url(#gridPattern)', 'url(#spotterGridPattern)');
-    // 隐藏路线与地名文字标签，纯靠等高线形状作答！
-    dstSvg.querySelectorAll(".trail-layer, .hotspot-tag").forEach((el) => el.remove());
-    const letters = ["A", "B", "C", "D", "E", "F"];
-    dstSvg.querySelectorAll(".hotspot").forEach((el, idx) => {
-      el.classList.remove("is-selected");
-      const numEl = el.querySelector(".hotspot-num");
-      if (numEl) numEl.textContent = letters[idx] || "?";
+    if (levelId === "level2") {
+      dstSvg.innerHTML = LEVEL2_ISLAND_SVG;
+    } else {
+      const srcSvg = document.getElementById("contourLabSvg");
+      dstSvg.innerHTML = srcSvg.innerHTML
+        .replaceAll('id="waterGrad"', 'id="spotterWaterGrad"')
+        .replaceAll("url(#waterGrad)", "url(#spotterWaterGrad)")
+        .replaceAll('id="lakeGrad"', 'id="spotterLakeGrad"')
+        .replaceAll("url(#lakeGrad)", "url(#spotterLakeGrad)")
+        .replaceAll('id="gridPattern"', 'id="spotterGridPattern"')
+        .replaceAll("url(#gridPattern)", "url(#spotterGridPattern)");
+      dstSvg.querySelectorAll(".trail-layer, .hotspot-tag").forEach((el) => el.remove());
+      const letters = ["A", "B", "C", "D", "E", "F"];
+      dstSvg.querySelectorAll(".hotspot").forEach((el, idx) => {
+        el.classList.remove("is-selected");
+        const numEl = el.querySelector(".hotspot-num");
+        if (numEl) numEl.textContent = letters[idx] || "?";
+      });
+    }
+
+    dstSvg.querySelectorAll(".hotspot").forEach((el) => {
       const dot = el.querySelector(".hotspot-dot");
       if (dot) dot.style.setProperty("--dot", "#C85A32");
       el.addEventListener("click", () => handleSpotterGuess(el.dataset.feature, el));
     });
   }
 
-  function initSpotterGame() {
-    buildSpotterMap();
-    spotterDeck = shuffle(DATA.spotterChallenges);
+  function initSpotterGame(levelId = currentSpotterLevel) {
+    currentSpotterLevel = levelId;
+    document.querySelectorAll("[data-spotter-level]").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.spotterLevel === levelId);
+    });
+    const lvl = DATA.spotterLevels[levelId];
+    document.getElementById("spotterLevelTag").textContent = lvl.name;
+    buildSpotterMap(levelId);
+    spotterDeck = shuffle(lvl.challenges);
     spotterIdx = 0;
     spotterScore = 0;
     spotterCombo = 0;
     spotterLocked = false;
     renderSpotterTurn();
+  }
+
+  function getSpotterFeatureInfo(featureId) {
+    if (currentSpotterLevel === "level2") {
+      return DATA.spotterLevels.level2.infoMap[featureId];
+    }
+    return DATA.contourFeatures[featureId];
   }
 
   function renderSpotterTurn() {
@@ -426,10 +644,10 @@
     document.getElementById("spotterCombo").textContent = `${spotterCombo}🔥`;
     document.getElementById("spotterProgress").textContent = `${spotterIdx + 1} / ${spotterDeck.length}`;
     document.getElementById("spotterPrompt").textContent = c.prompt;
-    document.getElementById("spotterHint").textContent = "仔细观察左侧等高线疏密、弯曲方向与闭合数值，点击对应字母雷达点！";
+    document.getElementById("spotterHint").textContent = DATA.spotterLevels[currentSpotterLevel].subtitle;
     const fb = document.getElementById("spotterFeedback");
     fb.className = "feedback-box";
-    fb.innerHTML = `<strong>🎯 寻找目标中...</strong><p>提示：如果不确定，可以回忆「凸低为脊、凸高为谷、外高内低是盆地、线叠成陡崖」。</p>`;
+    fb.innerHTML = `<strong>🎯 寻找目标中...</strong><p>观察等高线疏密、弯曲方向（凸低为脊 / 凸高为谷）与闭合数值，点击正确字母点！</p>`;
     document.getElementById("spotterNextBtn").hidden = true;
 
     document.querySelectorAll("#spotterSvg .hotspot-dot").forEach((dot) => {
@@ -449,7 +667,7 @@
       const pts = 100 + (spotterCombo - 1) * 25;
       spotterScore += pts;
       if (dot) dot.style.setProperty("--dot", "#1E7B4F");
-      const info = DATA.contourFeatures[featureId];
+      const info = getSpotterFeatureInfo(featureId);
       fb.className = "feedback-box is-success";
       fb.innerHTML = `<strong>✅ 精准命中！+${pts} 分（连击 ×${spotterCombo}）</strong><p>这里正是<strong>${info.name}</strong>（${info.mnemonic}）。${info.travelTip}</p>`;
       document.getElementById("spotterScore").textContent = String(spotterScore);
@@ -458,16 +676,20 @@
 
       const nextBtn = document.getElementById("spotterNextBtn");
       nextBtn.hidden = false;
-      nextBtn.textContent = spotterIdx < spotterDeck.length - 1 ? "下一题 →" : "查看本局总成绩 🏆";
+      nextBtn.textContent = spotterIdx < spotterDeck.length - 1 ? "下一题 →" : "查看本关总成绩 🏆";
     } else {
       spotterCombo = 0;
       document.getElementById("spotterCombo").textContent = "0🔥";
       if (dot) dot.style.setProperty("--dot", "#8A97A3");
-      const wrongInfo = DATA.contourFeatures[featureId];
+      const wrongInfo = getSpotterFeatureInfo(featureId);
       fb.className = "feedback-box is-error";
       fb.innerHTML = `<strong>❌ 这里其实是「${wrongInfo.name}」</strong><p>💡 小提示：${c.hint} 再点一次试试！</p>`;
     }
   }
+
+  document.querySelectorAll("[data-spotter-level]").forEach((btn) => {
+    btn.addEventListener("click", () => initSpotterGame(btn.dataset.spotterLevel));
+  });
 
   document.getElementById("spotterNextBtn").addEventListener("click", () => {
     if (spotterIdx < spotterDeck.length - 1) {
@@ -480,13 +702,13 @@
       }
       const fb = document.getElementById("spotterFeedback");
       fb.className = "feedback-box is-success";
-      fb.innerHTML = `<strong>🏆 通关地形雷达大挑战！</strong><p>本局总得分 <strong>${spotterScore} 分</strong>（历史最高 ${state.spotterBest} 分），你已经能独立看懂地形图的核心地貌了！</p>`;
+      fb.innerHTML = `<strong>🏆 通关 ${DATA.spotterLevels[currentSpotterLevel].name}！</strong><p>本局总得分 <strong>${spotterScore} 分</strong>（历史最高 ${state.spotterBest} 分）。快切换另一张地图关卡继续挑战！</p>`;
       document.getElementById("spotterNextBtn").hidden = true;
     }
   });
-  document.getElementById("spotterRestartBtn").addEventListener("click", initSpotterGame);
+  document.getElementById("spotterRestartBtn").addEventListener("click", () => initSpotterGame(currentSpotterLevel));
 
-  // --- 游戏 2：看图识地貌 & 选最佳旅行季 ---
+  /* ==================== 游戏 2：看图识地貌 & 选最佳旅行季（8 张风景卡） ==================== */
   let landformIdx = 0;
   let landformScore = 0;
 
@@ -537,7 +759,6 @@
     }
     document.getElementById("landformScore").textContent = String(landformScore);
 
-    // 展开第 2 关：选最佳旅行季
     const q2Block = document.getElementById("landformQ2Block");
     q2Block.hidden = false;
     document.getElementById("landformQ2").textContent = card.q2;
@@ -574,7 +795,7 @@
 
     const nextBtn = document.getElementById("landformNextBtn");
     nextBtn.hidden = false;
-    nextBtn.textContent = landformIdx < DATA.landformCards.length - 1 ? "下一张风景卡 →" : "完成全部地貌卡 🏆";
+    nextBtn.textContent = landformIdx < DATA.landformCards.length - 1 ? "下一张风景卡 →" : "完成全部 8 张地貌卡 🏆";
   }
 
   document.getElementById("landformNextBtn").addEventListener("click", () => {
@@ -587,13 +808,14 @@
         saveState();
       }
       const reveal = document.getElementById("landformRevealBox");
-      reveal.innerHTML = `<strong>🏆 全部 4 张地貌卡通关！</strong><p>本轮得分 <strong>${landformScore} / 800</strong>。下次旅行看到峡湾、峰林、火山湖或彩丘，你一眼就能讲出它的地球故事！</p>`;
+      reveal.innerHTML = `<strong>🏆 全部 8 张世界地貌卡通关！</strong><p>本轮得分 <strong>${landformScore} / ${DATA.landformCards.length * 200}</strong>。你已经解锁了全球主流自然风景的“出厂说明书”！</p>`;
       document.getElementById("landformNextBtn").hidden = true;
     }
   });
   document.getElementById("landformRestartBtn").addEventListener("click", initLandformGame);
 
-  // --- 游戏 3：世界地图锚点定位赛 ---
+  /* ==================== 游戏 3：世界地图锚点定位赛（3 大主题包） ==================== */
+  let currentPinPack = "global";
   let pinDeck = [];
   let pinIdx = 0;
   let pinScore = 0;
@@ -610,12 +832,14 @@
     return Math.round(2 * R * Math.asin(Math.sqrt(a)));
   }
 
-  function lonLatToSvg(lon, lat) {
-    return [((lon + 180) / 360) * 1000, ((90 - lat) / 180) * 500];
-  }
-
-  function initPinpointGame() {
-    pinDeck = shuffle(DATA.worldPins).slice(0, 5);
+  function initPinpointGame(packId = currentPinPack) {
+    currentPinPack = packId;
+    document.querySelectorAll("[data-pin-pack]").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.pinPack === packId);
+    });
+    const pack = DATA.pinPacks[packId];
+    document.getElementById("pinPackTag").textContent = pack.name;
+    pinDeck = shuffle(pack.pins).slice(0, 5);
     pinIdx = 0;
     pinScore = 0;
     renderPinRound();
@@ -633,8 +857,12 @@
 
     const fb = document.getElementById("pinFeedback");
     fb.className = "feedback-box";
-    fb.innerHTML = `<strong>👆 点击世界地图放下图钉</strong><p>善用赤道、回归线、北极圈和大陆轮廓来推算位置！</p>`;
+    fb.innerHTML = `<strong>👆 点击世界地图放下图钉</strong><p>${DATA.pinPacks[currentPinPack].desc} — 善用赤道、回归线与大陆轮廓定位！</p>`;
   }
+
+  document.querySelectorAll("[data-pin-pack]").forEach((btn) => {
+    btn.addEventListener("click", () => initPinpointGame(btn.dataset.pinPack));
+  });
 
   document.getElementById("worldMapSvg").addEventListener("click", (e) => {
     if (pinLocked) return;
@@ -664,7 +892,7 @@
       <circle cx="${clickX.toFixed(1)}" cy="${clickY.toFixed(1)}" r="7" fill="#C85A32" stroke="#FFFFFF" stroke-width="2"/>
       <circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="15" fill="#1B6B68" fill-opacity="0.24"/>
       <circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="7" fill="#1B6B68" stroke="#FFFFFF" stroke-width="2"/>
-      <text x="${Math.min(880, tx + 12).toFixed(1)}" y="${Math.max(22, ty - 8).toFixed(1)}"
+      <text x="${Math.min(860, tx + 12).toFixed(1)}" y="${Math.max(22, ty - 8).toFixed(1)}"
             font-size="13" font-weight="800" fill="#18242E" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">${target.name}</text>
     `;
 
@@ -690,39 +918,132 @@
       }
       const fb = document.getElementById("pinFeedback");
       fb.className = "feedback-box is-success";
-      fb.innerHTML = `<strong>🏆 5 轮环球定位赛完成！</strong><p>你的总分：<strong>${pinScore} / 5,000</strong>（历史最高：${state.pinBest} 分）。多玩两轮，全球骨架和纬线就彻底刻进大脑啦！</p>`;
+      fb.innerHTML = `<strong>🏆 5 轮定位赛完成！</strong><p>本轮得分：<strong>${pinScore} / 5,000</strong>（历史最高：${state.pinBest} 分）。试试切换「中国地理骨架」或「世界海峡奇观」主题包！</p>`;
       document.getElementById("pinNextBtn").hidden = true;
     }
   });
-  document.getElementById("pinRestartBtn").addEventListener("click", initPinpointGame);
+  document.getElementById("pinRestartBtn").addEventListener("click", () => initPinpointGame(currentPinPack));
 
-  /* ==================== TAB 3: 场景测试（含错题复盘） ==================== */
-  let quizMode = "all";
+  /* ==================== 游戏 4：✈️ 气候选季与时差指挥官 ==================== */
+  let cmdDeck = [];
+  let cmdIdx = 0;
+  let cmdScore = 0;
+  let cmdStreak = 0;
+
+  function initCommanderGame() {
+    cmdDeck = shuffle(DATA.commanderScenarios);
+    cmdIdx = 0;
+    cmdScore = 0;
+    cmdStreak = 0;
+    renderCommanderRound();
+  }
+
+  function renderCommanderRound() {
+    const s = cmdDeck[cmdIdx];
+    document.getElementById("cmdBadge").textContent = s.badge;
+    document.getElementById("cmdTitle").textContent = s.title;
+    document.getElementById("cmdMonth").textContent = s.month;
+    document.getElementById("cmdWeatherLabel").textContent = `${s.climateVisual.label}：`;
+    document.getElementById("cmdTemp").textContent = s.climateVisual.temp;
+    document.getElementById("cmdRain").textContent = s.climateVisual.rain;
+    document.getElementById("cmdScore").textContent = String(cmdScore);
+    document.getElementById("cmdStreak").textContent = `${cmdStreak}🔥`;
+    document.getElementById("cmdStep").textContent = `${cmdIdx + 1} / ${cmdDeck.length}`;
+
+    const fb = document.getElementById("cmdFeedback");
+    fb.hidden = true;
+    document.getElementById("cmdNextBtn").hidden = true;
+
+    const wrap = document.getElementById("cmdChoices");
+    wrap.innerHTML = "";
+    const shuffledChoices = shuffle(s.choices);
+    shuffledChoices.forEach((choice) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cmd-choice-card";
+      btn.innerHTML = `<strong>${choice.title}</strong><span>${choice.sub}</span>`;
+      btn.addEventListener("click", () => {
+        wrap.querySelectorAll("button").forEach((b, i) => {
+          b.disabled = true;
+          if (shuffledChoices[i].ok) b.classList.add("is-correct");
+        });
+        if (choice.ok) {
+          cmdStreak += 1;
+          const pts = 100 + (cmdStreak - 1) * 20;
+          cmdScore += pts;
+          addXp(20);
+          fb.className = "feedback-box is-success";
+          fb.innerHTML = `<strong>✅ 指挥满分！+${pts} 分（连胜 ×${cmdStreak}）</strong><p>${s.explanation}</p>`;
+        } else {
+          cmdStreak = 0;
+          btn.classList.add("is-wrong");
+          fb.className = "feedback-box is-error";
+          fb.innerHTML = `<strong>❌ 这次踩坑啦！看懂背后的地理机制：</strong><p>${s.explanation}</p>`;
+        }
+        fb.hidden = false;
+        document.getElementById("cmdScore").textContent = String(cmdScore);
+        document.getElementById("cmdStreak").textContent = `${cmdStreak}🔥`;
+
+        const nextBtn = document.getElementById("cmdNextBtn");
+        nextBtn.hidden = false;
+        nextBtn.textContent = cmdIdx < cmdDeck.length - 1 ? "下一个决策任务 →" : "查看指挥官评级 🏆";
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  document.getElementById("cmdNextBtn").addEventListener("click", () => {
+    if (cmdIdx < cmdDeck.length - 1) {
+      cmdIdx += 1;
+      renderCommanderRound();
+    } else {
+      if (cmdScore > state.commanderBest) {
+        state.commanderBest = cmdScore;
+        saveState();
+      }
+      const fb = document.getElementById("cmdFeedback");
+      fb.className = "feedback-box is-success";
+      fb.innerHTML = `<strong>🏆 8 关旅行指挥官挑战完成！</strong><p>本局得分 <strong>${cmdScore} 分</strong>（历史最高：${state.commanderBest} 分）。现在选全球旅行季节和算时差都难不倒你了！</p>`;
+      document.getElementById("cmdNextBtn").hidden = true;
+    }
+  });
+  document.getElementById("cmdRestartBtn").addEventListener("click", initCommanderGame);
+
+  /* ==================== TAB 3: 14 题场景测试（分类 + 错题复盘） ==================== */
+  let quizFilter = "all";
   let quizList = [];
   let quizIdx = 0;
   let quizScore = 0;
 
-  function initQuiz(mode = "all") {
-    quizMode = mode;
-    document.getElementById("quizModeAll").classList.toggle("is-active", mode === "all");
-    document.getElementById("quizModeWrong").classList.toggle("is-active", mode === "wrong");
+  function initQuiz(filter = "all") {
+    quizFilter = filter;
+    document.querySelectorAll("[data-quiz-filter]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.quizFilter === filter);
+    });
 
-    quizList =
-      mode === "wrong"
-        ? DATA.quizQuestions.filter((q) => state.wrongIds.includes(q.id))
-        : [...DATA.quizQuestions];
+    if (filter === "wrong") {
+      quizList = DATA.quizQuestions.filter((q) => state.wrongIds.includes(q.id));
+    } else if (filter === "all") {
+      quizList = [...DATA.quizQuestions];
+    } else {
+      quizList = DATA.quizQuestions.filter((q) => q.category === filter);
+    }
     quizIdx = 0;
     quizScore = 0;
     renderQuizQuestion();
   }
+
+  document.querySelectorAll("[data-quiz-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => initQuiz(btn.dataset.quizFilter));
+  });
 
   function renderQuizQuestion() {
     const box = document.getElementById("quizContainer");
     if (quizList.length === 0) {
       box.innerHTML = `
         <h3>🎉 当前没有待复盘的错题！</h3>
-        <p class="muted">你的错题本非常干净，可以切回「全部 8 题」重新刷分，或者去游乐场挑战世界地图定位。</p>
-        <button type="button" class="btn btn-primary" id="backToAllQuiz">挑战全部 8 题</button>
+        <p class="muted">你的错题本非常干净，可以切回「全部 14 题」刷分，或者去游乐场挑战新关卡。</p>
+        <button type="button" class="btn btn-primary" id="backToAllQuiz">挑战全部 14 题</button>
       `;
       document.getElementById("backToAllQuiz").addEventListener("click", () => initQuiz("all"));
       return;
@@ -785,7 +1106,7 @@
         quizIdx += 1;
         renderQuizQuestion();
       } else {
-        if (quizMode === "all" && (state.quizBest === null || quizScore > state.quizBest)) {
+        if (quizFilter === "all" && (state.quizBest === null || quizScore > state.quizBest)) {
           state.quizBest = quizScore;
           saveState();
         }
@@ -800,19 +1121,16 @@
           }</p>
           <div class="game-actions">
             <button type="button" class="btn btn-primary" id="retryQuizAll">再测一次</button>
-            <button type="button" class="btn btn-outline" id="goGamesBtn">去玩地理游戏 🎮</button>
+            <button type="button" class="btn btn-outline" id="goGamesBtn">去玩 4 款地理游戏 🎮</button>
           </div>
         `;
-        document.getElementById("retryQuizAll").addEventListener("click", () => initQuiz("all"));
+        document.getElementById("retryQuizAll").addEventListener("click", () => initQuiz(quizFilter));
         document.getElementById("goGamesBtn").addEventListener("click", () => switchTab("games"));
       }
     });
   }
 
-  document.getElementById("quizModeAll").addEventListener("click", () => initQuiz("all"));
-  document.getElementById("quizModeWrong").addEventListener("click", () => initQuiz("wrong"));
-
-  /* ==================== TAB 4: 互动学习路线 ==================== */
+  /* ==================== TAB 4: 全面升级联动学习路线 ==================== */
   function renderRoadmap() {
     const grid = document.getElementById("roadmapGrid");
     const total = DATA.roadmap.reduce((sum, s) => sum + s.items.length, 0);
@@ -837,14 +1155,60 @@
         const isDone = state.completedLessons.includes(item.id);
         const li = document.createElement("li");
         li.className = `checklist-item ${isDone ? "is-done" : ""}`;
+
         li.innerHTML = `
-          <label>
-            <input type="checkbox" ${isDone ? "checked" : ""}>
-            <span>${item.title}</span>
-          </label>
-          <span class="xp-tag">+${item.xp} XP</span>
+          <div class="checklist-row">
+            <label>
+              <input type="checkbox" ${isDone ? "checked" : ""}>
+              <span>${item.title}</span>
+            </label>
+            <span class="xp-tag">+${item.xp} XP</span>
+          </div>
+          <p class="checklist-question">💡 ${item.question}</p>
+          <div class="checklist-actions"></div>
         `;
+
         li.querySelector("input").addEventListener("change", () => toggleLessonDone(item.id, item.xp));
+
+        const actionsWrap = li.querySelector(".checklist-actions");
+        if (item.lessonId) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "inline-jump-btn";
+          btn.textContent = `📖 进入 ${item.lessonId} 互动课堂 →`;
+          btn.addEventListener("click", () => {
+            switchTab("lesson");
+            switchLesson(item.lessonId);
+            document.getElementById("panel-lesson").scrollIntoView({ behavior: "smooth" });
+          });
+          actionsWrap.appendChild(btn);
+        }
+        if (item.gameLink) {
+          const gbtn = document.createElement("button");
+          gbtn.type = "button";
+          gbtn.className = "inline-jump-btn is-game";
+          gbtn.textContent = `${item.gameLink.label} →`;
+          gbtn.addEventListener("click", () => {
+            switchTab("games");
+            switchGame(item.gameLink.game);
+            if (item.gameLink.pack) initPinpointGame(item.gameLink.pack);
+            document.getElementById("panel-games").scrollIntoView({ behavior: "smooth" });
+          });
+          actionsWrap.appendChild(gbtn);
+        }
+        if (item.quizFilter) {
+          const qbtn = document.createElement("button");
+          qbtn.type = "button";
+          qbtn.className = "inline-jump-btn";
+          qbtn.textContent = "🧪 刷对应专题题 →";
+          qbtn.addEventListener("click", () => {
+            switchTab("quiz");
+            initQuiz(item.quizFilter);
+            document.getElementById("panel-quiz").scrollIntoView({ behavior: "smooth" });
+          });
+          actionsWrap.appendChild(qbtn);
+        }
+
         ul.appendChild(li);
       });
       grid.appendChild(card);
@@ -856,10 +1220,12 @@
   renderHeaderAndHeroStats();
   selectFeature("peak");
   renderScalePreset();
-  updateLesson1MarkBtn();
-  initSpotterGame();
+  updateLessonMarkBtns();
+  initFlightLab();
+  initSpotterGame("level1");
   initLandformGame();
-  initPinpointGame();
+  initPinpointGame("global");
+  initCommanderGame();
   initQuiz("all");
   renderRoadmap();
 })();

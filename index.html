@@ -10,7 +10,7 @@
     } catch (_) {}
   </script>
   <title>StudyEarth · 地球探索者 — 通识与旅行地理互动实验室</title>
-  <meta name="description" content="专为初学者打造的通识兴趣与旅行地理互动网页应用：2D↔3D 等高线实验室、定制地貌插画、场景测验与 3 款地理学习小游戏。">
+  <meta name="description" content="专为初学者打造的通识兴趣与旅行地理互动网页应用：2D↔3D 等高线实验室、大圆航线与时区实验室、定制地貌插画、14 题场景测验与 4 款多关卡地理游戏。">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -52,20 +52,20 @@
     <!-- 顶部沉浸式英雄区 -->
     <section class="hero-card">
       <div class="hero-copy">
-        <p class="eyebrow">PERSONAL ATLAS · STAGE 01 ACTIVE</p>
+        <p class="eyebrow">PERSONAL ATLAS · 2 INTERACTIVE LABS · 4 GAMES</p>
         <h1>用旅行者的眼睛，<br>重新读懂地球说明书</h1>
         <p class="hero-lead">
-          跳过枯燥应试计算，通过 <strong>2D↔3D 等高线互动实验</strong>、<strong>实景地貌插画</strong> 和
-          <strong>3 款地理挑战游戏</strong>，快速掌握选季节、认地貌、读地图与懂风土的核心能力。
+          跳过枯燥应试计算，通过 <strong>等高线实验室</strong>、<strong>大圆航线与时区实验室</strong>、
+          <strong>8 张定制地貌风景卡</strong> 与 <strong>4 款多关卡地理游戏</strong>，快速掌握选季节、认地貌、读地图与懂风土的核心能力。
         </p>
         <div class="hero-cta-row">
-          <button type="button" class="btn btn-primary" data-jump-tab="lesson">进入 1.1 等高线实验室</button>
-          <button type="button" class="btn btn-secondary" data-jump-tab="games">直接玩地理游戏 🎮</button>
+          <button type="button" class="btn btn-primary" data-jump-tab="lesson">进入互动课堂</button>
+          <button type="button" class="btn btn-secondary" data-jump-tab="games">挑战 4 款地理游戏 🎮</button>
         </div>
         <div class="hero-stats">
           <div class="stat-chip">
-            <span class="stat-label">课程打卡</span>
-            <strong id="heroCompletedCount">0 / 17</strong>
+            <span class="stat-label">路线打卡</span>
+            <strong id="heroCompletedCount">0 / 18</strong>
           </div>
           <div class="stat-chip">
             <span class="stat-label">测试最高分</span>
@@ -90,272 +90,347 @@
       </figure>
     </section>
 
-    <!-- ==================== TAB 1: 课堂实验室 ==================== -->
+    <!-- ==================== TAB 1: 课堂实验室（1.1 等高线 + 1.2 大圆航线与时区） ==================== -->
     <section class="tab-panel is-active" id="panel-lesson" data-panel="lesson">
-      <div class="section-header">
-        <div>
-          <span class="pill-tag">第一节 · 1.1 互动课堂</span>
-          <h2>读懂地图、等高线与 3D 卫星图</h2>
-          <p class="section-sub">点击下方等高线地图上的任意地形标记，右侧将实时绘制它的 3D 海拔剖面与旅行解读。</p>
+      <div class="lesson-switcher-bar">
+        <div class="lesson-switcher" role="tablist" aria-label="选择互动课堂">
+          <button type="button" class="chip-btn is-active" data-lesson="1.1">🏔️ 1.1 等高线与读图实验室</button>
+          <button type="button" class="chip-btn" data-lesson="1.2">✈️ 1.2 大圆航线与时区实验室 <span class="new-dot">NEW</span></button>
         </div>
-        <button type="button" class="btn btn-outline" id="markLesson1Btn">☑️ 标记本节已掌握 (+40 XP)</button>
       </div>
 
-      <!-- 核心交互：2D ↔ 3D 等高线实验室 -->
-      <div class="lab-grid">
-        <div class="card contour-map-card">
-          <div class="card-head">
-            <h3>🗺️ 2D 互动等高线地形图</h3>
-            <div class="trail-toggles" role="group" aria-label="徒步路线对比">
-              <button type="button" class="chip-btn" id="toggleTrailABtn">对比路线 A（陡坡）</button>
-              <button type="button" class="chip-btn" id="toggleTrailBBtn">对比路线 B（缓坡）</button>
-            </div>
+      <!-- 课堂 1.1：等高线实验室 -->
+      <div class="lesson-pane is-active" id="lesson-1-1">
+        <div class="section-header">
+          <div>
+            <span class="pill-tag">阶段一 · 1.1 互动课堂</span>
+            <h2>读懂地图、等高线与 3D 卫星图</h2>
+            <p class="section-sub">点击下方等高线地图上的任意地形标记，右侧将实时绘制它的 3D 海拔剖面与旅行解读。</p>
           </div>
-
-          <div class="svg-stage">
-            <svg id="contourLabSvg" viewBox="0 0 640 430" class="contour-svg" role="img" aria-label="互动等高线地形图，包含山峰、火山口盆地、山脊、山谷、鞍部、陡崖瀑布和两条徒步路线">
-              <defs>
-                <linearGradient id="waterGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#38A3C7"/>
-                  <stop offset="100%" stop-color="#1A6E94"/>
-                </linearGradient>
-                <radialGradient id="lakeGrad" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#1E8BB8"/>
-                  <stop offset="100%" stop-color="#135A7A"/>
-                </radialGradient>
-                <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
-                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-opacity="0.06" stroke-width="1"/>
-                </pattern>
-              </defs>
-
-              <!-- 柔和纸质底格 -->
-              <rect width="640" height="430" rx="16" class="map-paper"/>
-              <rect width="640" height="430" rx="16" fill="url(#gridPattern)"/>
-
-              <!-- 指北针与比例尺 -->
-              <g class="map-hud" transform="translate(585, 42)">
-                <circle r="20" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
-                <polygon points="0,-15 5,2 0,-2 -5,2" fill="#C85A32"/>
-                <polygon points="0,15 5,2 0,6 -5,2" fill="currentColor" fill-opacity="0.35"/>
-                <text y="-23" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">N</text>
-              </g>
-              <g class="map-hud" transform="translate(24, 405)">
-                <line x1="0" y1="0" x2="90" y2="0" stroke="currentColor" stroke-width="2"/>
-                <line x1="0" y1="-5" x2="0" y2="5" stroke="currentColor" stroke-width="2"/>
-                <line x1="90" y1="-5" x2="90" y2="5" stroke="currentColor" stroke-width="2"/>
-                <text x="45" y="-7" text-anchor="middle" font-size="11" fill="currentColor">1 km (1:25,000)</text>
-              </g>
-
-              <!-- 基底等高线 100m & 200m（含山脊凸低 + 山谷凸高） -->
-              <path d="M 48 340 C 62 210, 120 75, 255 68 C 330 64, 385 110, 445 96 C 535 76, 598 150, 588 265 C 580 355, 495 396, 392 384 C 350 378, 336 312, 315 288 C 294 316, 260 392, 165 388 C 92 385, 42 372, 48 340 Z"
-                    class="contour-line contour-100"/>
-              <text x="72" y="368" class="contour-val">100m</text>
-
-              <!-- 200m：左侧清晰向低处凸出(山脊)，中下向高处凹入(山谷)，右侧密集靠近陡崖 -->
-              <path d="M 85 305 C 95 205, 142 108, 245 102 C 312 98, 358 145, 420 132 C 500 116, 545 170, 540 250 C 538 292, 515 322, 476 325 C 430 328, 396 346, 362 332 C 336 320, 325 256, 312 240 C 296 260, 266 344, 185 344 C 138 344, 118 366, 94 345 C 80 332, 82 320, 85 305 Z"
-                    class="contour-line contour-200"/>
-              <text x="115" y="138" class="contour-val">200m</text>
-
-              <!-- 300m：双峰+鞍部+陡崖重叠区 -->
-              <path d="M 128 265 C 132 182, 170 132, 242 132 C 295 132, 326 168, 368 166 C 406 164, 434 142, 478 150 C 520 158, 535 205, 530 248 C 526 286, 502 308, 466 312 C 425 316, 390 292, 358 264 C 336 244, 324 218, 312 208 C 296 226, 272 288, 206 296 C 155 302, 124 294, 128 265 Z"
-                    class="contour-line contour-300"/>
-              <text x="152" y="168" class="contour-val">300m</text>
-
-              <!-- 左主峰 400m & 500m（外低内高） -->
-              <path d="M 164 235 C 166 178, 198 156, 240 158 C 282 160, 298 192, 290 232 C 282 268, 240 276, 202 270 C 174 265, 162 254, 164 235 Z"
-                    class="contour-line contour-400"/>
-              <path d="M 192 222 C 194 190, 214 176, 240 178 C 266 180, 274 202, 266 226 C 258 248, 232 252, 212 246 C 196 242, 191 234, 192 222 Z"
-                    class="contour-line contour-500"/>
-              <polygon points="232,202 238,214 226,214" fill="#C85A32"/>
-              <text x="232" y="227" text-anchor="middle" class="contour-peak-label">540m</text>
-
-              <!-- 右副峰 / 火山口盆地（420m 环脊 + 内部 340m / 280m 湖泊：外高内低） -->
-              <path d="M 412 222 C 412 174, 446 158, 482 164 C 516 170, 526 205, 520 245 C 516 280, 488 302, 456 298 C 424 294, 412 260, 412 222 Z"
-                    class="contour-line contour-400"/>
-              <path d="M 432 222 C 434 190, 456 180, 480 184 C 502 188, 508 212, 502 238 C 496 262, 474 274, 454 270 C 436 266, 430 244, 432 222 Z"
-                    class="contour-line contour-basin-rim" stroke-dasharray="4 3"/>
-              <ellipse cx="468" cy="226" rx="22" ry="26" fill="url(#lakeGrad)" opacity="0.9"/>
-              <text x="468" y="230" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">280m</text>
-
-              <!-- 陡崖锯齿重合高亮区（右侧 400m/300m/200m 紧贴重合） -->
-              <path d="M 526 238 C 524 268, 510 296, 486 308" fill="none" stroke="#D64545" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
-
-              <!-- 山谷溪流（从鞍部经山谷流下 + 一条支流经过陡崖形成瀑布） -->
-              <path d="M 342 195 C 325 220, 314 252, 312 292 C 310 335, 322 374, 336 410"
-                    fill="none" stroke="url(#waterGrad)" stroke-width="4" stroke-linecap="round"/>
-              <path d="M 484 250 C 496 268, 508 282, 522 294 C 542 312, 560 334, 578 362"
-                    fill="none" stroke="url(#waterGrad)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="6 3"/>
-
-              <!-- 山脊虚线指引（左下凸向低处） -->
-              <path d="M 205 246 C 174 276, 138 308, 96 346"
-                    fill="none" stroke="#C59B43" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.85"/>
-
-              <!-- 徒步路线 A（陡坡直冲，默认隐藏可切换） -->
-              <g id="svgTrailA" class="trail-layer" hidden>
-                <path d="M 248 76 C 244 114, 240 156, 234 206" fill="none" stroke="#D64545" stroke-width="4.5" stroke-dasharray="8 5" stroke-linecap="round"/>
-                <circle cx="248" cy="76" r="6" fill="#D64545"/>
-                <text x="260" y="80" font-size="12" font-weight="700" fill="#D64545">路线 A 起点 (2km 陡)</text>
-              </g>
-
-              <!-- 徒步路线 B（之字盘山缓坡，默认隐藏可切换） -->
-              <g id="svgTrailB" class="trail-layer" hidden>
-                <path d="M 62 342 C 92 318, 126 320, 142 290 C 162 254, 124 228, 152 194 C 176 164, 198 188, 228 206" fill="none" stroke="#1B6B68" stroke-width="4.5" stroke-linecap="round"/>
-                <circle cx="62" cy="342" r="6" fill="#1B6B68"/>
-                <text x="24" y="384" font-size="12" font-weight="700" fill="#1B6B68" class="trail-label">路线 B 起点 (4.2km 缓)</text>
-              </g>
-
-              <!-- 6 个可点击地形热区 -->
-              <g class="hotspot is-selected" data-feature="peak" tabindex="0" role="button" aria-label="查看山峰">
-                <circle cx="232" cy="208" r="20" class="hotspot-pulse"/>
-                <circle cx="232" cy="208" r="12" class="hotspot-dot" style="--dot:#C85A32"/>
-                <text x="232" y="212" text-anchor="middle" class="hotspot-num">1</text>
-                <text x="232" y="182" text-anchor="middle" class="hotspot-tag">山峰</text>
-              </g>
-
-              <g class="hotspot" data-feature="basin" tabindex="0" role="button" aria-label="查看火山口盆地">
-                <circle cx="468" cy="212" r="20" class="hotspot-pulse"/>
-                <circle cx="468" cy="212" r="12" class="hotspot-dot" style="--dot:#1B6B68"/>
-                <text x="468" y="216" text-anchor="middle" class="hotspot-num">2</text>
-                <text x="468" y="185" text-anchor="middle" class="hotspot-tag">火山口湖</text>
-              </g>
-
-              <g class="hotspot" data-feature="ridge" tabindex="0" role="button" aria-label="查看山脊">
-                <circle cx="136" cy="310" r="20" class="hotspot-pulse"/>
-                <circle cx="136" cy="310" r="12" class="hotspot-dot" style="--dot:#C59B43"/>
-                <text x="136" y="314" text-anchor="middle" class="hotspot-num">3</text>
-                <text x="136" y="338" text-anchor="middle" class="hotspot-tag">山脊</text>
-              </g>
-
-              <g class="hotspot" data-feature="valley" tabindex="0" role="button" aria-label="查看山谷">
-                <circle cx="314" cy="296" r="20" class="hotspot-pulse"/>
-                <circle cx="314" cy="296" r="12" class="hotspot-dot" style="--dot:#2B7CB3"/>
-                <text x="314" y="300" text-anchor="middle" class="hotspot-num">4</text>
-                <text x="314" y="326" text-anchor="middle" class="hotspot-tag">山谷</text>
-              </g>
-
-              <g class="hotspot" data-feature="saddle" tabindex="0" role="button" aria-label="查看鞍部">
-                <circle cx="356" cy="184" r="20" class="hotspot-pulse"/>
-                <circle cx="356" cy="184" r="12" class="hotspot-dot" style="--dot:#7C5CBF"/>
-                <text x="356" y="188" text-anchor="middle" class="hotspot-num">5</text>
-                <text x="356" y="160" text-anchor="middle" class="hotspot-tag">鞍部</text>
-              </g>
-
-              <g class="hotspot" data-feature="cliff" tabindex="0" role="button" aria-label="查看陡崖瀑布">
-                <circle cx="514" cy="286" r="20" class="hotspot-pulse"/>
-                <circle cx="514" cy="286" r="12" class="hotspot-dot" style="--dot:#D64545"/>
-                <text x="514" y="290" text-anchor="middle" class="hotspot-num">6</text>
-                <text x="514" y="315" text-anchor="middle" class="hotspot-tag">陡崖瀑布</text>
-              </g>
-            </svg>
-          </div>
-          <p class="map-caption">👆 点击 1–6 号任意地貌点，或点击右上角切换「路线 A vs 路线 B」直观感受疏缓密陡！</p>
+          <button type="button" class="btn btn-outline" id="markLesson1Btn">☑️ 标记 1.1 已掌握 (+40 XP)</button>
         </div>
 
-        <!-- 右侧实时 3D 海拔剖面与解读面板 -->
-        <aside class="card inspector-card" aria-live="polite">
-          <div class="inspector-top">
-            <span class="mnemonic-badge" id="featureMnemonic">闭合圈 · 外低内高</span>
-            <span class="elevation-pill" id="featureElevation">540 m</span>
-          </div>
-          <h3 id="featureTitle">山峰 / 山顶</h3>
-          <p class="feature-en" id="featureEn">Peak (▲ 540m)</p>
-
-          <!-- 实时渲染的剖面曲线 -->
-          <div class="profile-box">
-            <div class="profile-label">
-              <span>实时横切海拔剖面（2D → 3D 脑补器）</span>
-              <span id="profileNote">高差变化曲线</span>
+        <div class="lab-grid">
+          <div class="card contour-map-card">
+            <div class="card-head">
+              <h3>🗺️ 2D 互动等高线地形图</h3>
+              <div class="trail-toggles" role="group" aria-label="徒步路线对比">
+                <button type="button" class="chip-btn" id="toggleTrailABtn">对比路线 A（陡坡）</button>
+                <button type="button" class="chip-btn" id="toggleTrailBBtn">对比路线 B（缓坡）</button>
+              </div>
             </div>
-            <svg id="profileSvg" viewBox="0 0 360 150" class="profile-svg" role="img" aria-label="地形海拔剖面示意图"></svg>
+
+            <div class="svg-stage">
+              <svg id="contourLabSvg" viewBox="0 0 640 430" class="contour-svg" role="img" aria-label="互动等高线地形图，包含山峰、火山口盆地、山脊、山谷、鞍部、陡崖瀑布和两条徒步路线">
+                <defs>
+                  <linearGradient id="waterGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#38A3C7"/>
+                    <stop offset="100%" stop-color="#1A6E94"/>
+                  </linearGradient>
+                  <radialGradient id="lakeGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#1E8BB8"/>
+                    <stop offset="100%" stop-color="#135A7A"/>
+                  </radialGradient>
+                  <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-opacity="0.06" stroke-width="1"/>
+                  </pattern>
+                </defs>
+
+                <rect width="640" height="430" rx="16" class="map-paper"/>
+                <rect width="640" height="430" rx="16" fill="url(#gridPattern)"/>
+
+                <g class="map-hud" transform="translate(585, 42)">
+                  <circle r="20" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+                  <polygon points="0,-15 5,2 0,-2 -5,2" fill="#C85A32"/>
+                  <polygon points="0,15 5,2 0,6 -5,2" fill="currentColor" fill-opacity="0.35"/>
+                  <text y="-23" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">N</text>
+                </g>
+                <g class="map-hud" transform="translate(24, 405)">
+                  <line x1="0" y1="0" x2="90" y2="0" stroke="currentColor" stroke-width="2"/>
+                  <line x1="0" y1="-5" x2="0" y2="5" stroke="currentColor" stroke-width="2"/>
+                  <line x1="90" y1="-5" x2="90" y2="5" stroke="currentColor" stroke-width="2"/>
+                  <text x="45" y="-7" text-anchor="middle" font-size="11" fill="currentColor">1 km (1:25,000)</text>
+                </g>
+
+                <path d="M 48 340 C 62 210, 120 75, 255 68 C 330 64, 385 110, 445 96 C 535 76, 598 150, 588 265 C 580 355, 495 396, 392 384 C 350 378, 336 312, 315 288 C 294 316, 260 392, 165 388 C 92 385, 42 372, 48 340 Z"
+                      class="contour-line contour-100"/>
+                <text x="72" y="368" class="contour-val">100m</text>
+
+                <path d="M 85 305 C 95 205, 142 108, 245 102 C 312 98, 358 145, 420 132 C 500 116, 545 170, 540 250 C 538 292, 515 322, 476 325 C 430 328, 396 346, 362 332 C 336 320, 325 256, 312 240 C 296 260, 266 344, 185 344 C 138 344, 118 366, 94 345 C 80 332, 82 320, 85 305 Z"
+                      class="contour-line contour-200"/>
+                <text x="115" y="138" class="contour-val">200m</text>
+
+                <path d="M 128 265 C 132 182, 170 132, 242 132 C 295 132, 326 168, 368 166 C 406 164, 434 142, 478 150 C 520 158, 535 205, 530 248 C 526 286, 502 308, 466 312 C 425 316, 390 292, 358 264 C 336 244, 324 218, 312 208 C 296 226, 272 288, 206 296 C 155 302, 124 294, 128 265 Z"
+                      class="contour-line contour-300"/>
+                <text x="152" y="168" class="contour-val">300m</text>
+
+                <path d="M 164 235 C 166 178, 198 156, 240 158 C 282 160, 298 192, 290 232 C 282 268, 240 276, 202 270 C 174 265, 162 254, 164 235 Z"
+                      class="contour-line contour-400"/>
+                <path d="M 192 222 C 194 190, 214 176, 240 178 C 266 180, 274 202, 266 226 C 258 248, 232 252, 212 246 C 196 242, 191 234, 192 222 Z"
+                      class="contour-line contour-500"/>
+                <polygon points="232,202 238,214 226,214" fill="#C85A32"/>
+                <text x="232" y="232" text-anchor="middle" class="contour-peak-label">540m</text>
+
+                <path d="M 412 222 C 412 174, 446 158, 482 164 C 516 170, 526 205, 520 245 C 516 280, 488 302, 456 298 C 424 294, 412 260, 412 222 Z"
+                      class="contour-line contour-400"/>
+                <path d="M 432 222 C 434 190, 456 180, 480 184 C 502 188, 508 212, 502 238 C 496 262, 474 274, 454 270 C 436 266, 430 244, 432 222 Z"
+                      class="contour-line contour-basin-rim" stroke-dasharray="4 3"/>
+                <ellipse cx="468" cy="226" rx="22" ry="26" fill="url(#lakeGrad)" opacity="0.9"/>
+                <text x="468" y="230" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">280m</text>
+
+                <path d="M 526 238 C 524 268, 510 296, 486 308" fill="none" stroke="#D64545" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+
+                <path d="M 342 195 C 325 220, 314 252, 312 292 C 310 335, 322 374, 336 410"
+                      fill="none" stroke="url(#waterGrad)" stroke-width="4" stroke-linecap="round"/>
+                <path d="M 484 250 C 496 268, 508 282, 522 294 C 542 312, 560 334, 578 362"
+                      fill="none" stroke="url(#waterGrad)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="6 3"/>
+
+                <path d="M 205 246 C 174 276, 138 308, 96 346"
+                      fill="none" stroke="#C59B43" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.85"/>
+
+                <g id="svgTrailA" class="trail-layer" hidden>
+                  <path d="M 248 76 C 244 114, 240 156, 234 206" fill="none" stroke="#D64545" stroke-width="4.5" stroke-dasharray="8 5" stroke-linecap="round"/>
+                  <circle cx="248" cy="76" r="6" fill="#D64545"/>
+                  <text x="260" y="80" font-size="12" font-weight="700" fill="#D64545" class="trail-label">路线 A 起点 (2km 陡)</text>
+                </g>
+
+                <g id="svgTrailB" class="trail-layer" hidden>
+                  <path d="M 62 342 C 92 318, 126 320, 142 290 C 162 254, 124 228, 152 194 C 176 164, 198 188, 228 206" fill="none" stroke="#1B6B68" stroke-width="4.5" stroke-linecap="round"/>
+                  <circle cx="62" cy="342" r="6" fill="#1B6B68"/>
+                  <text x="24" y="384" font-size="12" font-weight="700" fill="#1B6B68" class="trail-label">路线 B 起点 (4.2km 缓)</text>
+                </g>
+
+                <g class="hotspot is-selected" data-feature="peak" tabindex="0" role="button" aria-label="查看山峰">
+                  <circle cx="232" cy="208" r="20" class="hotspot-pulse"/>
+                  <circle cx="232" cy="208" r="12" class="hotspot-dot" style="--dot:#C85A32"/>
+                  <text x="232" y="212" text-anchor="middle" class="hotspot-num">1</text>
+                  <text x="232" y="182" text-anchor="middle" class="hotspot-tag">山峰</text>
+                </g>
+                <g class="hotspot" data-feature="basin" tabindex="0" role="button" aria-label="查看火山口盆地">
+                  <circle cx="468" cy="212" r="20" class="hotspot-pulse"/>
+                  <circle cx="468" cy="212" r="12" class="hotspot-dot" style="--dot:#1B6B68"/>
+                  <text x="468" y="216" text-anchor="middle" class="hotspot-num">2</text>
+                  <text x="468" y="185" text-anchor="middle" class="hotspot-tag">火山口湖</text>
+                </g>
+                <g class="hotspot" data-feature="ridge" tabindex="0" role="button" aria-label="查看山脊">
+                  <circle cx="136" cy="310" r="20" class="hotspot-pulse"/>
+                  <circle cx="136" cy="310" r="12" class="hotspot-dot" style="--dot:#C59B43"/>
+                  <text x="136" y="314" text-anchor="middle" class="hotspot-num">3</text>
+                  <text x="136" y="338" text-anchor="middle" class="hotspot-tag">山脊</text>
+                </g>
+                <g class="hotspot" data-feature="valley" tabindex="0" role="button" aria-label="查看山谷">
+                  <circle cx="314" cy="296" r="20" class="hotspot-pulse"/>
+                  <circle cx="314" cy="296" r="12" class="hotspot-dot" style="--dot:#2B7CB3"/>
+                  <text x="314" y="300" text-anchor="middle" class="hotspot-num">4</text>
+                  <text x="314" y="326" text-anchor="middle" class="hotspot-tag">山谷</text>
+                </g>
+                <g class="hotspot" data-feature="saddle" tabindex="0" role="button" aria-label="查看鞍部">
+                  <circle cx="356" cy="184" r="20" class="hotspot-pulse"/>
+                  <circle cx="356" cy="184" r="12" class="hotspot-dot" style="--dot:#7C5CBF"/>
+                  <text x="356" y="188" text-anchor="middle" class="hotspot-num">5</text>
+                  <text x="356" y="160" text-anchor="middle" class="hotspot-tag">鞍部</text>
+                </g>
+                <g class="hotspot" data-feature="cliff" tabindex="0" role="button" aria-label="查看陡崖瀑布">
+                  <circle cx="514" cy="286" r="20" class="hotspot-pulse"/>
+                  <circle cx="514" cy="286" r="12" class="hotspot-dot" style="--dot:#D64545"/>
+                  <text x="514" y="290" text-anchor="middle" class="hotspot-num">6</text>
+                  <text x="514" y="315" text-anchor="middle" class="hotspot-tag">陡崖瀑布</text>
+                </g>
+              </svg>
+            </div>
+            <p class="map-caption">👆 点击 1–6 号任意地貌点，或点击右上角切换「路线 A vs 路线 B」直观感受疏缓密陡！</p>
           </div>
 
-          <p class="inspector-summary" id="featureSummary"></p>
+          <aside class="card inspector-card" aria-live="polite">
+            <div class="inspector-top">
+              <span class="mnemonic-badge" id="featureMnemonic">闭合圈 · 外低内高</span>
+              <span class="elevation-pill" id="featureElevation">540 m</span>
+            </div>
+            <h3 id="featureTitle">山峰 / 山顶</h3>
+            <p class="feature-en" id="featureEn">Peak (▲ 540m)</p>
 
-          <div class="travel-tip-box">
-            <strong>✈️ 旅行与徒步实战</strong>
-            <p id="featureTip"></p>
-          </div>
+            <div class="profile-box">
+              <div class="profile-label">
+                <span>实时横切海拔剖面（2D → 3D 脑补器）</span>
+                <span id="profileNote">高差变化曲线</span>
+              </div>
+              <svg id="profileSvg" viewBox="0 0 360 150" class="profile-svg" role="img" aria-label="地形海拔剖面示意图"></svg>
+            </div>
 
-          <div class="example-row">
-            <span>🌍 世界代表地标：</span>
-            <strong id="featureExample"></strong>
-          </div>
+            <p class="inspector-summary" id="featureSummary"></p>
 
-          <div class="feature-quick-tabs" aria-label="快速切换地貌部位">
-            <button type="button" class="mini-tab is-active" data-feature-btn="peak">1 山峰</button>
-            <button type="button" class="mini-tab" data-feature-btn="basin">2 火山口</button>
-            <button type="button" class="mini-tab" data-feature-btn="ridge">3 山脊</button>
-            <button type="button" class="mini-tab" data-feature-btn="valley">4 山谷</button>
-            <button type="button" class="mini-tab" data-feature-btn="saddle">5 鞍部</button>
-            <button type="button" class="mini-tab" data-feature-btn="cliff">6 陡崖</button>
-          </div>
-        </aside>
+            <div class="travel-tip-box">
+              <strong>✈️ 旅行与徒步实战</strong>
+              <p id="featureTip"></p>
+            </div>
+
+            <div class="example-row">
+              <span>🌍 世界代表地标：</span>
+              <strong id="featureExample"></strong>
+            </div>
+
+            <div class="feature-quick-tabs" aria-label="快速切换地貌部位">
+              <button type="button" class="mini-tab is-active" data-feature-btn="peak">1 山峰</button>
+              <button type="button" class="mini-tab" data-feature-btn="basin">2 火山口</button>
+              <button type="button" class="mini-tab" data-feature-btn="ridge">3 山脊</button>
+              <button type="button" class="mini-tab" data-feature-btn="valley">4 山谷</button>
+              <button type="button" class="mini-tab" data-feature-btn="saddle">5 鞍部</button>
+              <button type="button" class="mini-tab" data-feature-btn="cliff">6 陡崖</button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="lesson-secondary-grid">
+          <article class="card cutaway-card">
+            <h3>🏔️ 3D 真实山体 ↔ 2D 等高线投影图解</h3>
+            <p class="muted">把立体的山脉水平切片往下投影，就是你在地图上看到的等高线环。</p>
+            <img
+              src="./assets/images/contour-cutaway.svg"
+              alt="3D 立体山体与底部投影等高线平面图对照示意图"
+              width="960"
+              height="540"
+              loading="lazy"
+              class="cutaway-img"
+              id="cutawayImg"
+            >
+          </article>
+
+          <article class="card scale-card">
+            <h3>🔍 比例尺交互体验器</h3>
+            <p class="muted">拖动滑块，感受「大比例尺看细节，小比例尺看全局」。</p>
+            <div class="scale-slider-wrap">
+              <input type="range" id="scaleSlider" min="0" max="3" step="1" value="0" aria-label="调整地图比例尺层级">
+              <div class="scale-ticks">
+                <span>景区</span>
+                <span>城市</span>
+                <span>跨省</span>
+                <span>全球</span>
+              </div>
+            </div>
+            <div class="scale-readout">
+              <div class="scale-readout-top">
+                <strong id="scaleLabel">1 : 10,000（大比例尺）</strong>
+                <span class="pill-tag" id="scaleTag">景区漫步 / 徒步</span>
+              </div>
+              <p class="scale-eq" id="scaleEq">图上 1 厘米 = 实地 100 米</p>
+              <p id="scaleSee"></p>
+              <p class="scale-use"><strong>✈️ 适用场景：</strong><span id="scaleUse"></span></p>
+            </div>
+          </article>
+        </div>
       </div>
 
-      <!-- 3D 切片对比插画 + 比例尺滑动实验室 -->
-      <div class="lesson-secondary-grid">
-        <article class="card cutaway-card">
-          <h3>🏔️ 3D 真实山体 ↔ 2D 等高线投影图解</h3>
-          <p class="muted">把立体的山脉水平切片往下投影，就是你在地图上看到的等高线环。</p>
-          <img
-            src="./assets/images/contour-cutaway.svg"
-            alt="3D 立体山体与底部投影等高线平面图对照示意图"
-            width="960"
-            height="540"
-            loading="lazy"
-            class="cutaway-img"
-            id="cutawayImg"
-          >
-        </article>
+      <!-- 课堂 1.2：全新大圆航线与时区实验室 -->
+      <div class="lesson-pane" id="lesson-1-2" hidden>
+        <div class="section-header">
+          <div>
+            <span class="pill-tag">阶段一 · 1.2 全新互动课堂</span>
+            <h2>经纬网、时区与“大圆航线”实验室</h2>
+            <p class="section-sub">选一条真实跨洲航线，直观对比“平面假直线”与“真实球面大圆弧线”，再拖动时钟体验全球时差与日期变更线！</p>
+          </div>
+          <button type="button" class="btn btn-outline" id="markLesson2Btn">☑️ 标记 1.2 已掌握 (+40 XP)</button>
+        </div>
 
-        <article class="card scale-card">
-          <h3>🔍 比例尺交互体验器</h3>
-          <p class="muted">拖动滑块，感受「大比例尺看细节，小比例尺看全局」。</p>
-          <div class="scale-slider-wrap">
-            <input type="range" id="scaleSlider" min="0" max="3" step="1" value="0" aria-label="调整地图比例尺层级">
-            <div class="scale-ticks">
-              <span>景区</span>
-              <span>城市</span>
-              <span>跨省</span>
-              <span>全球</span>
+        <div class="route-pills" id="flightRouteBtns" role="group" aria-label="选择国际航线"></div>
+
+        <div class="lab-grid">
+          <div class="card">
+            <div class="card-head">
+              <h3 id="flightMapTitle">北京 → 纽约（极地大圆航线）</h3>
+              <span class="pill-tag" id="flightSavingBadge">省下约 3,130 km</span>
+            </div>
+            <div class="world-map-wrap">
+              <svg id="flightLabSvg" viewBox="0 0 1000 500" class="world-svg flight-svg" role="img" aria-label="国际大圆航线与平面直线对比地图"></svg>
+            </div>
+            <div class="flight-legend">
+              <span><i class="legend-dot is-real"></i> 真实最短大圆航线（球面弧线）</span>
+              <span><i class="legend-dot is-flat"></i> 平面地图视觉直线（实际更绕远）</span>
             </div>
           </div>
-          <div class="scale-readout">
-            <div class="scale-readout-top">
-              <strong id="scaleLabel">1 : 10,000（大比例尺）</strong>
-              <span class="pill-tag" id="scaleTag">景区漫步 / 徒步</span>
+
+          <aside class="card inspector-card">
+            <div class="inspector-top">
+              <span class="mnemonic-badge">实时时区与顺逆风实验</span>
+              <span class="elevation-pill" id="flightDistanceStat">10,990 km</span>
             </div>
-            <p class="scale-eq" id="scaleEq">图上 1 厘米 = 实地 100 米</p>
-            <p id="scaleSee"></p>
-            <p class="scale-use"><strong>✈️ 适用场景：</strong><span id="scaleUse"></span></p>
-          </div>
-        </article>
+
+            <!-- 交互时钟滑块 -->
+            <div class="tz-sim-box">
+              <div class="tz-clocks">
+                <div class="tz-clock">
+                  <span id="tzFromCity">北京 (UTC+8)</span>
+                  <strong id="tzFromTime">20:00</strong>
+                  <small>起飞时刻</small>
+                </div>
+                <div class="tz-arrow">✈️ <span id="tzDurationBadge">13.5h</span></div>
+                <div class="tz-clock is-dest">
+                  <span id="tzToCity">纽约 (UTC-5)</span>
+                  <strong id="tzToTime">20:30</strong>
+                  <small id="tzDayShift">落地当地时间</small>
+                </div>
+              </div>
+              <label class="tz-slider-label" for="depHourSlider">
+                拖动调整北京/上海起飞时间（观察目的地当地时间与日期变化）：
+              </label>
+              <input type="range" id="depHourSlider" min="0" max="23" step="1" value="20">
+            </div>
+
+            <!-- 高空急流去回程耗时对比 -->
+            <div class="jetstream-box">
+              <div class="jet-row">
+                <span>去程耗时</span>
+                <div class="jet-bar-track"><div class="jet-bar is-out" id="jetOutBar"></div></div>
+                <strong id="jetOutVal">13.5h</strong>
+              </div>
+              <div class="jet-row">
+                <span>返程耗时</span>
+                <div class="jet-bar-track"><div class="jet-bar is-ret" id="jetRetBar"></div></div>
+                <strong id="jetRetVal">14.8h</strong>
+              </div>
+              <p class="muted" id="flightJetNote"></p>
+            </div>
+
+            <p class="inspector-summary" id="flightInsight"></p>
+
+            <div class="travel-tip-box">
+              <strong>✈️ 旅行者实战贴士</strong>
+              <p id="flightTip"></p>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: 地理游乐场（3 款小游戏） ==================== -->
+    <!-- ==================== TAB 2: 地理游乐场（4 款多关卡小游戏） ==================== -->
     <section class="tab-panel" id="panel-games" data-panel="games" hidden>
       <div class="section-header">
         <div>
-          <span class="pill-tag">边玩边记 · 3 款地理互动游戏</span>
+          <span class="pill-tag">边玩边记 · 4 款多关卡地理互动游戏</span>
           <h2>地理游乐场</h2>
-          <p class="section-sub">把读图、地貌、气候与世界地图坐标变成好玩的小挑战，答对还能赢探索 XP！</p>
+          <p class="section-sub">关卡全面扩充！读等高线、认 8 大地貌、刷 3 套世界/中国地图定位、指挥跨洲选季与时差决策。</p>
         </div>
         <div class="game-switcher" role="tablist" aria-label="选择地理小游戏">
-          <button type="button" class="chip-btn is-active" data-game="spotter">🎯 地形雷达</button>
-          <button type="button" class="chip-btn" data-game="landforms">🖼️ 看图识地貌</button>
-          <button type="button" class="chip-btn" data-game="pinpoint">📍 世界地图定位</button>
+          <button type="button" class="chip-btn is-active" data-game="spotter">🎯 地形雷达 (2关)</button>
+          <button type="button" class="chip-btn" data-game="landforms">🖼️ 看图识地貌 (8卡)</button>
+          <button type="button" class="chip-btn" data-game="pinpoint">📍 地图定位 (3套)</button>
+          <button type="button" class="chip-btn" data-game="commander">✈️ 选季与时差指挥官 <span class="new-dot">NEW</span></button>
         </div>
       </div>
 
-      <!-- 游戏 1：地形雷达大挑战 -->
+      <!-- 游戏 1：地形雷达大挑战（升级双关卡！） -->
       <div class="game-pane is-active" id="game-spotter">
         <div class="card game-card">
+          <div class="sublevel-bar">
+            <span class="muted">选择关卡地图：</span>
+            <button type="button" class="chip-btn is-active" data-spotter-level="level1">关卡 1 · 双峰峡谷</button>
+            <button type="button" class="chip-btn" data-spotter-level="level2">关卡 2 · 火山海岛半岛 <span class="new-dot">NEW</span></button>
+          </div>
+
           <div class="game-hud">
             <div>
-              <span class="pill-tag">游戏 1 · 地形雷达大挑战</span>
+              <span class="pill-tag" id="spotterLevelTag">关卡 1 · 经典双峰峡谷</span>
               <h3 id="spotterPrompt">准备开始：在等高线地图上直接点击目标位置！</h3>
-              <p class="muted" id="spotterHint">点击下方对应编号热区，连续答对触发连击加成。</p>
+              <p class="muted" id="spotterHint">点击下方对应字母雷达点，连续答对触发连击加成。</p>
             </div>
             <div class="hud-metrics">
               <div class="metric"><span>得分</span><strong id="spotterScore">0</strong></div>
@@ -374,24 +449,24 @@
                 <p>看清上方题目，直接点击左侧地图中你认为正确的红色雷达点（不显示地名标签，全靠你看等高线规律！）。</p>
               </div>
               <button type="button" class="btn btn-primary" id="spotterNextBtn" hidden>下一题 →</button>
-              <button type="button" class="btn btn-outline" id="spotterRestartBtn">重新挑战</button>
+              <button type="button" class="btn btn-outline" id="spotterRestartBtn">重新挑战本关</button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 游戏 2：看图识地貌 & 选最佳旅行季 -->
+      <!-- 游戏 2：看图识地貌 & 选最佳旅行季（扩充至 8 张风景卡！） -->
       <div class="game-pane" id="game-landforms" hidden>
         <div class="card game-card">
           <div class="game-hud">
             <div>
-              <span class="pill-tag">游戏 2 · 看图识地貌 &amp; 选旅行季</span>
-              <h3 id="landformCardTitle">神秘场景 #1</h3>
+              <span class="pill-tag">游戏 2 · 8 大世界地貌 &amp; 选旅行季</span>
+              <h3 id="landformCardTitle">神秘场景 #1 / 8</h3>
               <p class="muted">每张风景画含两关：先破译它的地貌成因，再选出最佳旅行时机！</p>
             </div>
             <div class="hud-metrics">
               <div class="metric"><span>得分</span><strong id="landformScore">0</strong></div>
-              <div class="metric"><span>关卡</span><strong id="landformStep">1 / 4</strong></div>
+              <div class="metric"><span>关卡</span><strong id="landformStep">1 / 8</strong></div>
             </div>
           </div>
 
@@ -418,19 +493,26 @@
 
               <div class="game-actions">
                 <button type="button" class="btn btn-primary" id="landformNextBtn" hidden>下一张风景卡 →</button>
-                <button type="button" class="btn btn-outline" id="landformRestartBtn">重玩全部卡片</button>
+                <button type="button" class="btn btn-outline" id="landformRestartBtn">重玩全部 8 卡</button>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 游戏 3：世界地图锚点定位赛 -->
+      <!-- 游戏 3：世界地图锚点定位赛（升级 3 大主题关卡！） -->
       <div class="game-pane" id="game-pinpoint" hidden>
         <div class="card game-card">
+          <div class="sublevel-bar">
+            <span class="muted">选择定位主题包：</span>
+            <button type="button" class="chip-btn is-active" data-pin-pack="global">🌍 环球精选 (10城)</button>
+            <button type="button" class="chip-btn" data-pin-pack="china">🇨🇳 中国地理骨架 (8标) <span class="new-dot">NEW</span></button>
+            <button type="button" class="chip-btn" data-pin-pack="straits">⚓ 世界海峡奇观 (8标) <span class="new-dot">NEW</span></button>
+          </div>
+
           <div class="game-hud">
             <div>
-              <span class="pill-tag">游戏 3 · 世界地图锚点定位赛</span>
+              <span class="pill-tag" id="pinPackTag">🌍 环球旅行精选</span>
               <h3 id="pinTargetName">加载目标中...</h3>
               <p class="muted" id="pinTargetClue"></p>
             </div>
@@ -442,65 +524,38 @@
 
           <div class="world-map-wrap">
             <svg id="worldMapSvg" viewBox="0 0 1000 500" class="world-svg" role="img" aria-label="世界经纬网定位地图，点击放置坐标图钉">
-              <!-- 海洋背景 -->
               <rect width="1000" height="500" rx="14" class="ocean-bg"/>
-
-              <!-- 关键纬线与本初子午线 -->
               <g class="graticule">
-                <!-- 66.5°N 北极圈 -->
                 <line x1="0" y1="65.3" x2="1000" y2="65.3" class="lat-special"/>
-                <text x="10" y="61" class="lat-label">66.5°N 北极圈</text>
-                <!-- 23.5°N 北回归线 -->
+                <text x="12" y="60" class="lat-label">66.5°N 北极圈</text>
                 <line x1="0" y1="184.7" x2="1000" y2="184.7" class="lat-special"/>
-                <text x="10" y="180" class="lat-label">23.5°N 北回归线</text>
-                <!-- 0° 赤道 -->
+                <text x="12" y="180" class="lat-label">23.5°N 北回归线</text>
                 <line x1="0" y1="250" x2="1000" y2="250" class="lat-equator"/>
-                <text x="10" y="245" class="lat-label equator-label">0° 赤道</text>
-                <!-- 23.5°S 南回归线 -->
+                <text x="12" y="245" class="lat-label equator-label">0° 赤道</text>
                 <line x1="0" y1="315.3" x2="1000" y2="315.3" class="lat-special"/>
-                <text x="10" y="311" class="lat-label">23.5°S 南回归线</text>
-                <!-- 66.5°S 南极圈 -->
+                <text x="12" y="311" class="lat-label">23.5°S 南回归线</text>
                 <line x1="0" y1="434.7" x2="1000" y2="434.7" class="lat-special"/>
-                <text x="10" y="430" class="lat-label">66.5°S 南极圈</text>
-                <!-- 0° 本初子午线 -->
+                <text x="12" y="430" class="lat-label">66.5°S 南极圈</text>
                 <line x1="500" y1="0" x2="500" y2="500" class="lon-prime"/>
               </g>
-
-              <!-- 简明高辨识度等距圆柱投影七大洲轮廓 (x=(lon+180)/360*1000, y=(90-lat)/180*500) -->
               <g class="continents">
-                <!-- 北美洲 -->
                 <path d="M 48 62 L 105 56 L 170 64 L 245 58 L 288 78 L 325 104 L 315 128 L 282 146 L 270 176 L 238 188 L 236 205 L 258 220 L 282 232 L 274 238 L 240 222 L 210 202 L 194 176 L 168 156 L 154 128 L 116 106 L 76 92 L 42 82 Z"/>
-                <!-- 格陵兰 -->
                 <path d="M 332 24 L 418 18 L 444 48 L 410 82 L 368 84 L 348 58 Z"/>
-                <!-- 冰岛 -->
                 <path d="M 432 68 L 456 66 L 458 76 L 436 78 Z"/>
-                <!-- 南美洲 -->
                 <path d="M 282 224 L 316 226 L 352 246 L 398 268 L 392 296 L 366 332 L 342 368 L 318 408 L 304 402 L 298 358 L 288 312 L 272 278 L 274 246 Z"/>
-                <!-- 欧洲 -->
                 <path d="M 472 146 L 496 122 L 502 104 L 516 74 L 558 54 L 584 62 L 588 86 L 612 92 L 624 126 L 598 144 L 570 144 L 552 154 L 534 146 L 514 152 L 486 156 Z"/>
-                <!-- 英国/爱尔兰 -->
                 <path d="M 478 96 L 494 96 L 496 114 L 480 116 Z"/>
-                <!-- 非洲 -->
                 <path d="M 454 164 L 506 154 L 560 162 L 594 170 L 614 206 L 638 224 L 620 264 L 606 306 L 578 340 L 550 350 L 534 334 L 522 292 L 516 254 L 486 244 L 456 226 L 448 196 Z"/>
-                <!-- 马达加斯加 -->
                 <path d="M 624 294 L 636 292 L 634 322 L 622 320 Z"/>
-                <!-- 亚洲 -->
                 <path d="M 578 146 L 618 134 L 624 90 L 680 56 L 760 52 L 856 58 L 948 70 L 958 86 L 916 106 L 882 134 L 856 154 L 836 184 L 814 202 L 792 228 L 780 248 L 766 232 L 758 206 L 734 206 L 714 234 L 696 206 L 676 182 L 642 204 L 614 210 L 592 174 Z"/>
-                <!-- 日本列岛 -->
                 <path d="M 874 134 L 892 128 L 894 152 L 876 164 L 866 156 Z"/>
-                <!-- 东南亚群岛（苏门答腊/爪哇/婆罗洲/菲律宾） -->
                 <path d="M 762 246 L 792 266 L 824 274 L 822 282 L 784 274 L 756 254 Z"/>
                 <path d="M 804 238 L 830 236 L 834 258 L 808 258 Z"/>
                 <path d="M 832 204 L 844 206 L 846 228 L 834 226 Z"/>
-                <!-- 澳大利亚 -->
                 <path d="M 816 308 L 858 286 L 898 294 L 924 326 L 918 362 L 882 366 L 848 352 L 816 346 Z"/>
-                <!-- 新西兰 -->
                 <path d="M 962 356 L 976 352 L 966 382 L 954 378 Z"/>
-                <!-- 南极洲 -->
                 <path d="M 60 470 L 280 456 L 520 462 L 780 454 L 960 468 L 960 496 L 60 496 Z"/>
               </g>
-
-              <!-- 动态叠加层：用户点击图钉、真实目标图钉、连线 -->
               <g id="pinOverlay"></g>
             </svg>
           </div>
@@ -512,43 +567,82 @@
             </div>
             <div class="game-actions">
               <button type="button" class="btn btn-primary" id="pinNextBtn" hidden>下一座地标 →</button>
-              <button type="button" class="btn btn-outline" id="pinRestartBtn">开启新 5 轮挑战</button>
+              <button type="button" class="btn btn-outline" id="pinRestartBtn">重开本主题 5 轮</button>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 游戏 4：全新！✈️ 气候选季与时差指挥官 -->
+      <div class="game-pane" id="game-commander" hidden>
+        <div class="card game-card">
+          <div class="game-hud">
+            <div>
+              <span class="pill-tag" id="cmdBadge">选季实战 · 南北半球反季</span>
+              <h3 id="cmdTitle">加载旅行决策任务中...</h3>
+              <p class="muted">化身环球旅行总指挥，根据气候带、季风、极昼极夜与时差做出满分决策！</p>
+            </div>
+            <div class="hud-metrics">
+              <div class="metric"><span>得分</span><strong id="cmdScore">0</strong></div>
+              <div class="metric"><span>连胜</span><strong id="cmdStreak">0🔥</strong></div>
+              <div class="metric"><span>任务</span><strong id="cmdStep">1 / 8</strong></div>
+            </div>
+          </div>
+
+          <div class="commander-brief">
+            <span class="cmd-month-pill" id="cmdMonth">📅 1 月</span>
+            <div class="cmd-weather-chips">
+              <span id="cmdWeatherLabel">目标气候：</span>
+              <strong id="cmdTemp">24–27℃</strong>
+              <span class="sep">·</span>
+              <strong id="cmdRain">少雨干爽</strong>
+            </div>
+          </div>
+
+          <div class="commander-choices" id="cmdChoices"></div>
+
+          <div class="feedback-box" id="cmdFeedback" hidden></div>
+
+          <div class="game-actions" style="margin-top: 1rem;">
+            <button type="button" class="btn btn-primary" id="cmdNextBtn" hidden>下一个决策任务 →</button>
+            <button type="button" class="btn btn-outline" id="cmdRestartBtn">重新开始 8 关指挥</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 3: 场景测试 ==================== -->
+    <!-- ==================== TAB 3: 场景测试（扩充至 14 题 + 分类筛选） ==================== -->
     <section class="tab-panel" id="panel-quiz" data-panel="quiz" hidden>
       <div class="section-header">
         <div>
-          <span class="pill-tag">检验理解 · 因果链解析</span>
+          <span class="pill-tag">检验理解 · 14 题因果链解析</span>
           <h2>旅行地理场景测试</h2>
-          <p class="section-sub">包含第 1.1 节全部实战题 + 气候/洋流/航线通识预热题，答错自动收录到错题复盘。</p>
+          <p class="section-sub">覆盖等高线、大圆航线、时差急流、洋流气候与地貌实战，支持按专题刷题和错题复盘。</p>
         </div>
         <div class="quiz-controls">
-          <button type="button" class="chip-btn is-active" id="quizModeAll">全部 8 题</button>
-          <button type="button" class="chip-btn" id="quizModeWrong">只看错题 (<span id="wrongCount">0</span>)</button>
+          <button type="button" class="chip-btn is-active" data-quiz-filter="all">全部 14 题</button>
+          <button type="button" class="chip-btn" data-quiz-filter="1.1">1.1 地图等高线</button>
+          <button type="button" class="chip-btn" data-quiz-filter="1.2+">1.2+ 航线气候地貌</button>
+          <button type="button" class="chip-btn" data-quiz-filter="wrong">只看错题 (<span id="wrongCount">0</span>)</button>
         </div>
       </div>
 
       <div class="card quiz-card" id="quizContainer"></div>
     </section>
 
-    <!-- ==================== TAB 4: 学习路线 ==================== -->
+    <!-- ==================== TAB 4: 全面升级联动学习路线 ==================== -->
     <section class="tab-panel" id="panel-roadmap" data-panel="roadmap" hidden>
       <div class="section-header">
         <div>
-          <span class="pill-tag">8–12 周轻松节奏 · 自动存档</span>
+          <span class="pill-tag">4 阶段 · 18 节网页联动路线</span>
           <h2>通识兴趣 &amp; 旅行地理学习路线</h2>
-          <p class="section-sub">勾选你已经掌握的主题，你的进度与探索 XP 会自动保存在浏览器中。</p>
+          <p class="section-sub">每一节都配有「核心旅行之问」，点击按钮可直接跳进对应互动课堂或地理游戏关卡！</p>
         </div>
         <div class="roadmap-progress-wrap">
           <div class="progress-bar-track" aria-hidden="true">
             <div class="progress-bar-fill" id="roadmapBarFill"></div>
           </div>
-          <span id="roadmapProgressText">已完成 0%</span>
+          <span id="roadmapProgressText">已完成 0/18 (0%)</span>
         </div>
       </div>
 
@@ -563,7 +657,7 @@
     </p>
   </footer>
 
-  <!-- 原生模态设置对话框（遵循 Modern Web Guidance dialog + light-dismiss + dark-mode-toggle） -->
+  <!-- 原生模态设置对话框 -->
   <dialog id="settingsDialog" closedby="any" aria-labelledby="settingsTitle">
     <div class="dialog-inner">
       <div class="dialog-header">

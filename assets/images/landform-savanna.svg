@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="东非热带稀树草原与金合欢树日落插画">
+  <defs>
+    <linearGradient id="savannaSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9A3B26"/>
+      <stop offset="42%" stop-color="#E27B3A"/>
+      <stop offset="78%" stop-color="#F7C26B"/>
+      <stop offset="100%" stop-color="#FCE4A6"/>
+    </linearGradient>
+    <linearGradient id="grassPlain" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D49A45"/>
+      <stop offset="55%" stop-color="#9B6627"/>
+      <stop offset="100%" stop-color="#4A2D15"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#savannaSky)"/>
+  <!-- 巨大非洲红日 -->
+  <circle cx="400" cy="310" r="92" fill="#FFF2B8" opacity="0.9"/>
+
+  <!-- 远方孤立雪顶火山（乞力马扎罗剪影） -->
+  <path d="M 40 375 L 185 268 L 245 256 L 308 266 L 455 375 Z" fill="#8C4834" opacity="0.58"/>
+  <path d="M 185 268 L 245 256 L 308 266 L 284 282 L 245 274 L 204 284 Z" fill="#FFF6DF" opacity="0.72"/>
+
+  <!-- 辽阔热带草原 -->
+  <path d="M 0 365 Q 240 348 480 365 T 800 356 L 800 600 L 0 600 Z" fill="url(#grassPlain)"/>
+
+  <!-- 蜿蜒马拉河（动物大迁徙渡河点） -->
+  <path d="M 460 368 C 420 405, 540 442, 465 495 C 390 546, 485 572, 445 600 L 530 600 C 570 568, 478 538, 542 492 C 612 442, 475 405, 505 368 Z" fill="#D98B42" opacity="0.65"/>
+
+  <!-- 标志性伞状金合欢树（耐旱植物特征） -->
+  <g fill="#2C1A10">
+    <!-- 左侧大金合欢 -->
+    <path d="M 162 495 C 166 430, 170 370, 174 328 L 186 328 C 184 370, 190 432, 198 495 Z"/>
+    <path d="M 176 365 L 122 320 L 130 315 L 178 352 Z M 182 358 L 242 318 L 234 312 L 180 346 Z"/>
+    <ellipse cx="180" cy="306" rx="118" ry="26"/>
+    <ellipse cx="132" cy="296" rx="68" ry="18"/>
+    <ellipse cx="228" cy="298" rx="64" ry="17"/>
+
+    <!-- 右侧远景金合欢 -->
+    <rect x="652" y="346" width="8" height="72"/>
+    <ellipse cx="656" cy="340" rx="56" ry="13"/>
+  </g>
+
+  <!-- 迁徙角马与长颈鹿群剪影 -->
+  <g fill="#23140C">
+    <!-- 长颈鹿 -->
+    <path d="M 596 426 L 602 362 L 609 362 L 608 426 L 622 436 L 620 472 L 615 472 L 614 446 L 600 446 L 598 472 L 593 472 L 594 436 Z"/>
+    <circle cx="606" cy="358" r="5"/>
+    <!-- 奔跑迁徙角马剪影 -->
+    <ellipse cx="290" cy="492" rx="18" ry="9"/>
+    <rect x="278" y="496" width="3" height="14"/>
+    <rect x="298" y="496" width="3" height="14"/>
+    <ellipse cx="340" cy="502" rx="20" ry="10"/>
+    <rect x="326" y="506" width="3" height="15"/>
+    <rect x="349" y="506" width="3" height="15"/>
+    <ellipse cx="395" cy="488" rx="17" ry="8"/>
+    <rect x="384" y="492" width="3" height="13"/>
+    <rect x="403" y="492" width="3" height="13"/>
+  </g>
+</svg>
